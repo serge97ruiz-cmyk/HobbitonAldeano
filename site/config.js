@@ -30,9 +30,12 @@ window.FIESTA = {
     ],
   },
 
-  // Contacto y firma. TODO: pon tus datos reales.
-  anfitrion: "Tu anfitrión",
-  telefono: "600 000 000",
+  // Contacto y firma.
+  anfitrion: "Sergio y Angela",
+  contactos: [
+    { nombre: "Sergio", telefono: "655 200 841" },
+    { nombre: "Angela", telefono: "606 836 959" },
+  ],
   email: "",
 
 };

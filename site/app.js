@@ -51,11 +51,17 @@
     tips.appendChild(li);
   });
   const contact = $("#contact-links");
-  const links = [];
-  if (C.telefono) links.push(`<a href="tel:${C.telefono.replace(/[^\d+]/g, "")}">${esc(C.telefono)}</a>`);
-  if (C.telefono) links.push(`<a href="https://wa.me/${C.telefono.replace(/[^\d]/g, "").replace(/^(?!34)(\d{9})$/, "34$1")}" target="_blank" rel="noopener">WhatsApp</a>`);
-  if (C.email) links.push(`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`);
-  contact.innerHTML = links.join(" · ") || "—";
+  const lines = [];
+  const contactos = C.contactos || (C.telefono ? [{ nombre: "", telefono: C.telefono }] : []);
+  contactos.forEach((c) => {
+    if (!c.telefono) return;
+    const tel = c.telefono.replace(/[^\d+]/g, "");
+    const wa = c.telefono.replace(/[^\d]/g, "").replace(/^(?!34)(\d{9})$/, "34$1");
+    lines.push((c.nombre ? `<strong>${esc(c.nombre)}</strong>: ` : "") +
+      `<a href="tel:${tel}">${esc(c.telefono)}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`);
+  });
+  if (C.email) lines.push(`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`);
+  contact.innerHTML = lines.join("<br>") || "—";
 
   // Mapa de Google incrustado (se carga solo al acercarse)
   if (C.mostrarMapaIncrustado && (C.direccion || C.mapaUrl)) {
