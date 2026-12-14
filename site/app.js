@@ -155,16 +155,15 @@
   }
 
   /* ---------------------------------------------------------------
-     Acceso a datos: Supabase o modo de prueba (navegador)
+     Acceso a datos: Netlify o modo de prueba (navegador)
      --------------------------------------------------------------- */
-  const SB = C.supabase || {};
-  const DEMO = !(SB.url && SB.anonKey);
+  // En Netlify las respuestas van a /api (Netlify Blobs). Si la web se abre
+  // en otro sitio (por ejemplo, en tu ordenador), funciona en modo de prueba.
+  const DEMO = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:" || /[?&]demo\b/.test(location.search);
 
   async function rpc(fn, args = {}) {
     if (DEMO) return demo[fn](args);
-    const headers = { "Content-Type": "application/json", apikey: SB.anonKey };
-    if (SB.anonKey.startsWith("eyJ")) headers.Authorization = "Bearer " + SB.anonKey;
-    const res = await fetch(SB.url.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", headers, body: JSON.stringify(args) });
+    const res = await fetch("/api/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(args) });
     const txt = await res.text();
     let data = null;
     try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
@@ -461,6 +460,7 @@
   const PASS_KEY = "compania-host";
   let hostRows = [];
   $("#demo-note").hidden = !DEMO;
+  if (DEMO) console.info("Modo de prueba: las respuestas se guardan solo en este navegador.");
 
   function openPanel() {
     if (!panel.open) panel.showModal();

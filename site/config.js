@@ -35,11 +35,4 @@ window.FIESTA = {
   telefono: "600 000 000",
   email: "",
 
-  // Base de datos (Supabase). Mira el README para obtener estos valores.
-  // Si los dejas vacíos, la web funciona en "modo de prueba": las respuestas
-  // se guardan solo en el navegador de quien las envía (útil para probar).
-  supabase: {
-    url: "",      // p. ej. "https://abcdefghijkl.supabase.co"
-    anonKey: "",  // la clave "anon" / "publishable" (es pública, no pasa nada)
-  },
 };
