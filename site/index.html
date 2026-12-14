@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Segundo desayuno en la Comarca · Confirma tu asistencia</title>
 <meta name="description" content="Estás invitado a una fiesta en la Tierra Media: banquete, disfraces y buena compañía. Confirma tu asistencia y únete a la Compañía.">
-<meta name="theme-color" content="#2F4A2A">
+<meta name="theme-color" content="#16211a">
 
 <!-- Vista previa al compartir (WhatsApp, Telegram…). __SITE_URL__ se rellena solo al publicar en Netlify. -->
 <meta property="og:type" content="website">
@@ -25,7 +25,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Vollkorn:wght@600&display=swap">
+<link rel="preload" href="fonts/tolkien.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/aniron.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="config.js" defer></script>
 <script src="app.js" defer></script>
@@ -68,6 +70,14 @@
   <symbol id="i-hoja" viewBox="0 0 48 48"><path d="M8 40C8 20 22 8 40 8c0 18-12 32-32 32z"/><path d="M8 40L30 18M17 31h7M23 25v-6" opacity=".7"/></symbol>
   <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S10 28 10 19a14 14 0 0 1 28 0c0 9-14 25-14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
 
+  <symbol id="flourish" viewBox="0 0 240 24">
+    <g fill="none" stroke="#C9A227" stroke-width="1" stroke-linecap="round">
+      <path d="M8 12h86M146 12h86"/>
+      <path d="M94 12c6-7 14-7 18 0M146 12c-6-7-14-7-18 0M94 12c6 7 14 7 18 0M146 12c-6 7-14 7-18 0" opacity=".8"/>
+    </g>
+    <path d="M120 4l5 8-5 8-5-8z" fill="#C9A227"/>
+    <circle cx="4" cy="12" r="1.6" fill="#C9A227"/><circle cx="236" cy="12" r="1.6" fill="#C9A227"/>
+  </symbol>
   <!-- Hiedra para las esquinas -->
   <symbol id="ivy" viewBox="0 0 120 120">
     <g fill="none" stroke="#2F4A2A" stroke-width="2.2" stroke-linecap="round">
@@ -105,377 +115,408 @@
     <circle cx="50" cy="49" r="30" fill="none" stroke="#4e1a17" stroke-width="2.5" opacity=".7"/>
     <circle cx="50" cy="49" r="26" fill="none" stroke="#c46a5f" stroke-width="1" opacity=".5"/>
     <g fill="#5c1f1b" opacity=".75"><use href="#ivy-leaf" transform="translate(50 82) scale(.55)"/><use href="#ivy-leaf" transform="translate(50 17) rotate(180) scale(.55)"/></g>
-    <text x="50" y="62" text-anchor="middle" font-family="'Cinzel Decorative', Georgia, serif" font-weight="700" font-size="38" fill="#4a1714">H</text>
-    <text x="49" y="60.5" text-anchor="middle" font-family="'Cinzel Decorative', Georgia, serif" font-weight="700" font-size="38" fill="#c4675c" opacity=".55">H</text>
+    <text x="50" y="62" text-anchor="middle" font-family="Aniron, Georgia, serif" font-weight="700" font-size="38" fill="#4a1714">H</text>
+    <text x="49" y="60.5" text-anchor="middle" font-family="Aniron, Georgia, serif" font-weight="700" font-size="38" fill="#c4675c" opacity=".55">H</text>
   </symbol>
 </svg>
 
 <div class="fireflies" aria-hidden="true"></div>
 
-<!-- ============================ CABECERA ============================ -->
-<header class="hero" id="inicio">
+<!-- ============================ PANTALLA INICIAL ============================ -->
+<div class="portal" id="portal" hidden>
+  <div class="portal-glow" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
-  <h1 class="hero-title">
-    <span class="hero-pre" data-cfg="antetitulo">Estás invitado a un</span>
-    <span class="hero-name" data-cfg="nombre">Segundo desayuno en la Comarca</span>
-  </h1>
+  <div class="portal-inner">
+    <p class="eyebrow portal-eyebrow">Estás invitado</p>
+    <p class="portal-title" data-cfg="nombre">Segundo desayuno en la Comarca</p>
 
-  <div class="scene">
-    <svg class="scene-art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".35" stop-color="#ffc56b" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a52" stop-opacity="0"/></radialGradient>
-        <radialGradient id="win" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e08a2c"/></radialGradient>
-        <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8a4c"/><stop offset="1" stop-color="#4F6B3A"/></linearGradient>
-        <linearGradient id="hill0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ba06a"/><stop offset="1" stop-color="#6e8752"/></linearGradient>
-        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#5B3A1E"/></linearGradient>
-      </defs>
-      <circle cx="610" cy="300" r="150" fill="url(#sun)"/>
-      <!-- colinas lejanas -->
-      <path d="M-800 600V340L-700 340C-500 300 -300 330 -100 320S160 270 300 290 520 300 640 270 820 290 1000 300 1300 290 1600 300V600z" fill="url(#hill0)" opacity=".9"/>
-      <g fill="#5f7a45" opacity=".8">
-        <path d="M95 300c-6-30 6-52 22-52s28 22 22 52z"/><path d="M118 300v14" stroke="#4a3520" stroke-width="4"/>
-        <path d="M700 292c-5-26 5-44 18-44s24 18 18 44z"/><path d="M718 292v12" stroke="#4a3520" stroke-width="4"/>
-      </g>
-      <!-- chimenea y humo -->
-      <g class="chimney">
-        <path d="M512 236h30l-2 50h-26z" fill="#8a7458" stroke="#4a3520" stroke-width="2"/>
-        <path d="M508 230h38v9h-38z" fill="#6e5a43" stroke="#4a3520" stroke-width="2"/>
-        <path d="M517 248h8M530 258h9M517 270h10" stroke="#5e4a35" stroke-width="2" stroke-linecap="round"/>
-        <g class="smoke" fill="#f4ecdc">
-          <circle cx="527" cy="218" r="9"/><circle cx="533" cy="200" r="12"/><circle cx="527" cy="178" r="15"/>
-        </g>
-      </g>
-      <!-- colina principal -->
-      <path d="M-800 600V480L-700 470c260-40 450-80 600-160 120-64 210-92 300-92s185 30 300 92c150 80 340 118 600 160L1600 500V600z" fill="url(#hill1)"/>
-      <path d="M130 360c60-40 120-80 180-110M560 270c60 30 110 60 170 92" stroke="#7d9a5a" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
-      <!-- ventana redonda -->
-      <g>
-        <circle cx="225" cy="392" r="38" fill="#8a7458" stroke="#4a3520" stroke-width="2.5"/>
-        <circle cx="225" cy="392" r="28" fill="url(#win)"/>
-        <path d="M225 364v56M197 392h56" stroke="#5B3A1E" stroke-width="4"/>
-        <path d="M188 420h74" stroke="#5B3A1E" stroke-width="6" stroke-linecap="round"/>
-        <g fill="#b53d3a"><circle cx="196" cy="414" r="5"/><circle cx="208" cy="411" r="4.5"/><circle cx="244" cy="412" r="5"/></g>
-        <g fill="#f2d14f"><circle cx="220" cy="413" r="4.5"/><circle cx="256" cy="414" r="4"/></g>
-      </g>
-      <!-- marco de piedra de la puerta -->
-      <circle cx="400" cy="362" r="116" fill="#8d7a5c" stroke="#4a3520" stroke-width="3"/>
-      <g stroke="#5e4a35" stroke-width="2.2" stroke-linecap="round" opacity=".8">
-        <path d="M400 246v18M462 262l-9 15M508 304l-15 9M524 362h-18M338 262l9 15M292 304l15 9M276 362h18M300 432l14-7M500 432l-14-7"/>
-      </g>
-      <circle cx="400" cy="362" r="98" fill="#2a1a0c"/>
-      <!-- camino -->
-      <path d="M352 468c-10 40-60 90-150 132h260c-40-40-60-90-50-132z" fill="#c9b07a" opacity=".85"/>
-      <path d="M352 468c-10 40-60 90-150 132M410 468c-10 42 10 92 52 132" stroke="#8d7550" stroke-width="2" fill="none" stroke-dasharray="4 7" opacity=".6"/>
-      <path d="M330 470h140" stroke="#6e5a43" stroke-width="7" stroke-linecap="round"/>
-      <!-- banco de madera -->
-      <g stroke="#3d2712" stroke-width="2">
-        <path d="M560 470h110v10H560z" fill="url(#wood)"/>
-        <path d="M564 452h102v8H564z" fill="url(#wood)"/>
-        <path d="M570 480v26M660 480v26M572 460v10M658 460v10" stroke-width="6" stroke-linecap="round"/>
-      </g>
-      <!-- jarra en el banco -->
-      <path d="M640 452h14v18h-14z" fill="#c9a96b" stroke="#3d2712" stroke-width="1.6"/>
-      <!-- flores silvestres -->
-      <g class="flowers">
-        <g stroke="#2F4A2A" stroke-width="2" stroke-linecap="round"><path d="M120 520v-22M132 526v-30M146 520v-18M90 540v-24M690 530v-26M705 534v-20M720 528v-30M520 528v-22M300 540v-20"/></g>
-        <g fill="#f2d14f"><circle cx="120" cy="496" r="5"/><circle cx="705" cy="512" r="5"/><circle cx="300" cy="518" r="4"/></g>
-        <g fill="#b53d3a"><circle cx="132" cy="494" r="5.5"/><circle cx="690" cy="502" r="5.5"/><circle cx="520" cy="504" r="5"/></g>
-        <g fill="#f7f1e3"><circle cx="146" cy="500" r="4.5"/><circle cx="90" cy="514" r="5"/><circle cx="720" cy="496" r="5"/></g>
-        <g fill="#8a6bb0"><circle cx="108" cy="512" r="4"/><circle cx="735" cy="520" r="4"/></g>
-      </g>
-      <!-- primer plano -->
-      <path d="M-800 600V552L-700 552c200-16 420-10 640 8 210 18 460 22 860-8L1600 540V600z" fill="#2F4A2A"/>
-      <g stroke="#4F6B3A" stroke-width="2" stroke-linecap="round" opacity=".9">
-        <path d="M40 566l-6-14M46 566l2-16M52 566l7-12M250 574l-5-12M256 574l3-14M560 572l-4-14M566 572l4-12M760 568l-5-14M766 568l3-13"/>
-      </g>
-    </svg>
-
-    <button type="button" class="door" aria-pressed="false" aria-label="Llamar a la puerta redonda">
-      <span class="door-light" aria-hidden="true"><span class="door-welcome">¡Adelante!</span></span>
-      <span class="door-leaf" aria-hidden="true"><span class="door-knob"></span></span>
-    </button>
-    <p class="door-hint" aria-hidden="true">Toca la puerta</p>
-  </div>
-
-  <div class="hero-ground">
-    <div class="scroll-banner reveal">
-      <div class="scroll-paper">
-        <p class="when"><span data-cfg="fechaTexto">Sábado, 8 de mayo de 2027</span><br><strong data-cfg="horaTexto">a las 11:00</strong></p>
-        <p class="where"><span data-cfg="lugarNombre">Bolsón Cerrado</span><br><a data-cfg-href="mapa" href="#como-ir" target="_blank" rel="noopener"><span data-cfg="direccion">Calle Ejemplo 12</span></a></p>
-        <button type="button" class="link-btn" id="add-calendar">Añadir a mi calendario</button>
-      </div>
+    <div class="portal-door">
+      <svg class="tengwar-ring" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><path id="ring-path" d="M200 200m-178 0a178 178 0 1 1 356 0a178 178 0 1 1-356 0"/></defs>
+        <circle cx="200" cy="200" r="192" fill="none" stroke="#C9A227" stroke-width=".8" opacity=".55"/>
+        <circle cx="200" cy="200" r="164" fill="none" stroke="#C9A227" stroke-width=".8" opacity=".55"/>
+        <text><textPath href="#ring-path" textLength="1110" lengthAdjust="spacingAndGlyphs">aE7Y`V5$ 2#6`B  1qE5$ 7YjT  2$U7# aE7Y`V5$ 2#6`B  1qE5$ 7YjT</textPath></text>
+      </svg>
+      <button type="button" class="door" aria-label="Abrir la puerta redonda y entrar">
+        <span class="door-light" aria-hidden="true"></span>
+        <span class="door-leaf" aria-hidden="true"><span class="door-knob"></span></span>
+      </button>
     </div>
 
-    <div class="countdown reveal" role="timer" aria-live="off" aria-label="Cuenta atrás hasta la fiesta">
-      <svg class="hourglass" viewBox="0 0 60 100" aria-hidden="true">
-        <path d="M8 6h44M8 94h44" stroke="#5B3A1E" stroke-width="6" stroke-linecap="round"/>
-        <path d="M14 10c0 22 13 28 13 40S14 68 14 90h32c0-22-13-28-13-40s13-18 13-40z" fill="#fbf3df" stroke="#5B3A1E" stroke-width="2.5"/>
-        <path class="sand-top" d="M18 22h24c-2 10-10 18-12 24-2-6-10-14-12-24z" fill="#C9A227"/>
-        <path class="sand-stream" d="M30 50v32" stroke="#C9A227" stroke-width="1.6" stroke-dasharray="2 3"/>
-        <path class="sand-bottom" d="M17 89c2-9 7-14 13-15 6 1 11 6 13 15z" fill="#C9A227"/>
-      </svg>
+    <p class="portal-hint" aria-hidden="true">Llama a la puerta para entrar</p>
+  </div>
+  <div class="portal-flash" aria-hidden="true"></div>
+</div>
+
+<div class="site" id="site">
+<!-- ============================ CABECERA ============================ -->
+<header class="hero" id="inicio">
+  <div class="hero-content">
+    <p class="eyebrow" data-cfg="antetitulo">Estás invitado a un</p>
+    <h1 class="hero-title" tabindex="-1" data-cfg="nombre">Segundo desayuno en la Comarca</h1>
+    <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+    <p class="hero-when"><span data-cfg="fechaTexto">Sábado, 8 de mayo de 2027</span> <span class="sep">·</span> <span data-cfg="horaTexto">a las 11:00</span></p>
+    <p class="hero-where"><span data-cfg="lugarNombre">Bolsón Cerrado</span> <span class="sep">·</span> <a data-cfg-href="mapa" href="#como-ir" target="_blank" rel="noopener"><span data-cfg="direccion">Calle Ejemplo 12</span></a></p>
+
+    <div class="countdown" role="timer" aria-live="off">
       <div class="cd-units">
         <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">días</span></div>
         <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">horas</span></div>
         <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">minutos</span></div>
         <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">segundos</span></div>
       </div>
-      <p class="cd-done" hidden>¡La fiesta ya ha empezado! Corre, que se acaban las patatas.</p>
+      <p class="cd-done" hidden>La fiesta ya ha empezado. Corre, que se acaban las patatas.</p>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#apuntate">Confirmar asistencia</a>
+      <button type="button" class="btn btn-line" id="add-calendar">Añadir al calendario</button>
     </div>
   </div>
+
+  <!-- Paisaje en silueta -->
+  <svg class="landscape" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="dusk" cx=".62" cy=".55" r=".5"><stop offset="0" stop-color="#e7a24a" stop-opacity=".55"/><stop offset="1" stop-color="#e7a24a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#d98a2b"/></radialGradient>
+    </defs>
+    <rect width="1600" height="420" fill="url(#dusk)"/>
+    <path d="M0 250C150 215 300 205 460 222S760 190 920 200 1250 230 1400 214 1560 205 1600 208V420H0z" fill="#3c5233"/>
+    <g fill="#33482c"><path d="M1180 214c-6-38 8-62 26-62s32 24 26 62z"/><path d="M1240 220c-4-28 6-46 20-46s24 18 20 46z"/><path d="M180 232c-5-30 6-50 21-50s26 20 21 50z"/></g>
+    <path d="M0 330C200 300 380 270 560 262c120-6 190-46 260-46s140 36 230 52c180 30 360 40 550 70V420H0z" fill="#2a3d24"/>
+    <!-- agujero-hobbit -->
+    <circle cx="820" cy="286" r="27" fill="none" stroke="#C9A227" stroke-width="1.2" opacity=".7"/>
+    <circle cx="820" cy="286" r="21" fill="url(#warm)" opacity=".85"/>
+    <circle cx="762" cy="294" r="9" fill="url(#warm)" opacity=".7"/>
+    <circle cx="880" cy="292" r="8" fill="url(#warm)" opacity=".6"/>
+    <path d="M868 228h12v-22h-12z" fill="#2a3d24"/>
+    <g class="smoke-line" fill="none" stroke="#e9dcc0" stroke-width="1.4" stroke-linecap="round" opacity=".45"><path d="M874 204c-8-12 8-18 0-30s10-18 2-32"/></g>
+    <path d="M0 380C260 360 520 352 800 360s560 14 800-6V420H0z" fill="#1b2a18"/>
+  </svg>
 </header>
 
-<!-- Cinta con las secciones -->
-<nav class="ribbon-nav" aria-label="Secciones">
+<!-- Índice de secciones -->
+<nav class="toc" aria-label="Secciones">
   <ul>
-    <li><a href="#invitacion">La invitación</a></li>
-    <li><a href="#banquete">El banquete</a></li>
-    <li><a href="#como-ir">Cómo ir</a></li>
-    <li><a href="#apuntate">Apúntate</a></li>
-    <li><a href="#compania">La Compañía</a></li>
+    <li><a href="#invitacion">La invitación <span aria-hidden="true">↓</span></a></li>
+    <li><a href="#banquete">El banquete <span aria-hidden="true">↓</span></a></li>
+    <li><a href="#como-ir">Cómo ir <span aria-hidden="true">↓</span></a></li>
+    <li><a href="#preguntas">Preguntas <span aria-hidden="true">↓</span></a></li>
+    <li><a href="#apuntate">Apúntate <span aria-hidden="true">↓</span></a></li>
+    <li><a href="#compania">La Compañía <span aria-hidden="true">↓</span></a></li>
   </ul>
 </nav>
 
 <main>
   <!-- ============================ INVITACIÓN ============================ -->
-  <section class="folio reveal" id="invitacion" aria-labelledby="t-invitacion">
-    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
-    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
-    <h2 class="ribbon" id="t-invitacion"><span>La invitación</span></h2>
-
-    <div class="letter">
-      <svg class="ink marginalia m-pipa" aria-hidden="true"><use href="#i-pipa"/></svg>
-      <svg class="ink marginalia m-sombrero" aria-hidden="true"><use href="#i-sombrero"/></svg>
-      <p class="salute">Querido amigo, querida amiga de la Comarca:</p>
-      <p class="capitular">Por la presente, y con el permiso de mi despensa, te invito a un <strong data-cfg="nombre">Segundo desayuno en la Comarca</strong>. Habrá comida para un regimiento de hobbits, buena bebida, música, risas y quizá alguna aventura inesperada (de las que acaban antes de la cena, prometido).</p>
-      <p>Ven con hambre, con ganas de charla y, si te atreves, disfrazado de hobbit, elfo, enano, mago, orco o lo que te dicte tu corazón aventurero. <em>El disfraz es opcional; el apetito, obligatorio.</em></p>
-      <p>Llega puntual… o con la puntualidad de un mago, que es la que tú decidas. Eso sí: apúntate más abajo para que sepa cuántas sillas (y cuántas patatas) tengo que preparar.</p>
-      <p class="journal">«Las mejores historias empiezan con alguien llamando a una puerta redonda.»</p>
-      <div class="signature">
-        <p>Tuyo, con el estómago ya rugiendo,</p>
-        <p class="sign" data-cfg="anfitrion">Tu anfitrión</p>
-      </div>
-      <svg class="seal seal-letter" viewBox="0 0 100 100" role="img" aria-label="Sello de lacre"><use href="#seal"/></svg>
-    </div>
-  </section>
-
-  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
-
-  <!-- ============================ BANQUETE ============================ -->
-  <section class="folio has-map reveal" id="banquete" aria-labelledby="t-banquete">
-    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
-    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
-    <h2 class="ribbon" id="t-banquete"><span>El banquete</span></h2>
-    <p class="capitular intro">Esta es la carta de la taberna para ese día. Lee despacio, que abre el apetito. <em>Y recuerda: en la Comarca, repetir no es de mala educación.</em></p>
-
-    <div class="menu">
-      <div class="menu-col">
-        <h3 class="menu-head"><svg class="ink" aria-hidden="true"><use href="#i-pan"/></svg> De la cocina</h3>
-        <ul class="menu-list">
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-patata"/></svg><div><p class="dish"><span>Patatas asadas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">«¿Qué pasa con las patatas, mi amo?» Asadas, doradas y sin discusión.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-salchicha"/></svg><div><p class="dish"><span>Salchichas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Gruesas, crujientes y en ristra, como le gustan a un hobbit.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-desayuno"/></svg><div><p class="dish"><span>Beicon y tomates de la Cima de los Vientos</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Para desayunar al raso, aunque haya prisa por seguir camino.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-queso"/></svg><div><p class="dish"><span>Tabla de quesos de los enanos</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Curados en lo más hondo de la montaña. Se cortan con hacha.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-huevo"/></svg><div><p class="dish"><span>Huevos de Gollum</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Rellenos de algo que es mejor no preguntar. Están buenísimos.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-trucha"/></svg><div><p class="dish"><span>Trucha ahumada</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Ahumada, aunque alguno la prefiera cruda y recién pescada.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-seta"/></svg><div><p class="dish"><span>Setas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">De los campos del granjero vecino. Con su permiso… más o menos.</p></div></li>
-        </ul>
-      </div>
-      <div class="menu-col">
-        <h3 class="menu-head"><svg class="ink" aria-hidden="true"><use href="#i-maiz"/></svg> De la despensa y la bodega</h3>
-        <ul class="menu-list">
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-lembas"/></svg><div><p class="dish"><span>Lembas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Pan de viaje élfico envuelto en hoja. Con uno basta… o eso dicen.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-miel"/></svg><div><p class="dish"><span>Bizcochitos de miel de Beorn</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Esponjosos y con miel de abejas del tamaño de un pulgar.</p></div></li>
-          <li class="dish-special"><svg class="dish-icon ink" aria-hidden="true"><use href="#i-anillos"/></svg><div><p class="dish"><span>El puesto del Anillo Único</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Aros de maíz, aros de cebolla, anillas de calamar y donettes. Todo redondo; nada te vuelve invisible.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-cerveza"/></svg><div><p class="dish"><span>Cerveza</span><i class="dots"></i><b>✦</b></p><p class="dish-note">En jarra grande, como en la mejor posada del camino.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-vino"/></svg><div><p class="dish"><span>Vino</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Tinto y blanco, dignos de la mesa de un rey elfo.</p></div></li>
-          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-ent"/></svg><div><p class="dish"><span>Bebida de los ents</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Dicen que hace crecer. No prometemos nada.</p></div></li>
-        </ul>
-      </div>
-    </div>
-    <p class="menu-foot"><em>¿Alguna alergia o intolerancia? Dímelo en el formulario y lo tendré en cuenta en la cocina.</em></p>
-  </section>
-
-  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
-
-  <!-- ============================ CÓMO IR ============================ -->
-  <section class="folio has-map reveal" id="como-ir" aria-labelledby="t-como-ir">
-    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
-    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
-    <h2 class="ribbon" id="t-como-ir"><span>Cómo ir</span></h2>
-    <p class="capitular intro">El camino sigue y sigue, pero este acaba en buena mesa. Aquí tienes cómo llegar a <strong data-cfg="lugarNombre">Bolsón Cerrado</strong> sin tener que cruzar ninguna montaña.</p>
-
-    <div class="old-map">
-      <svg class="map-art" viewBox="0 0 600 340" role="img" aria-labelledby="map-title">
-        <title id="map-title">Mapa dibujado a mano: un camino de puntos une la Comarca con el lugar de la fiesta</title>
-        <g fill="none" stroke="#6b4a2a" stroke-linecap="round" stroke-linejoin="round">
-          <!-- montañas -->
-          <g stroke-width="1.8"><path d="M380 70l18-30 16 26 14-22 20 32"/><path d="M440 76l16-26 18 28"/><path d="M500 64l14-22 16 24 12-16 18 26"/><path d="M398 40l-4 10M456 50l4 10M514 42l-3 9" opacity=".6"/></g>
-          <!-- bosque -->
-          <g stroke-width="1.4"><circle cx="250" cy="70" r="9"/><circle cx="266" cy="64" r="10"/><circle cx="282" cy="72" r="9"/><circle cx="262" cy="82" r="8"/><circle cx="298" cy="66" r="8"/><circle cx="240" cy="86" r="7"/></g>
-          <!-- río -->
-          <path d="M330 0c-10 40 20 60 0 100s-40 60-10 110 0 90-20 130" stroke="#7d8f8a" stroke-width="3" opacity=".8"/>
-          <path d="M338 0c-10 40 20 60 0 100s-40 60-10 110 0 90-20 130" stroke="#7d8f8a" stroke-width="1" opacity=".5"/>
-          <!-- colinas de la Comarca -->
-          <g stroke-width="1.6"><path d="M30 230c20-26 50-26 70 0M80 236c20-22 46-22 64 0M44 262c22-20 50-20 70 2"/><circle cx="64" cy="226" r="5" fill="#4F6B3A"/><circle cx="112" cy="232" r="4" fill="#4F6B3A"/></g>
-          <!-- arbolitos sueltos -->
-          <g stroke-width="1.2"><path d="M180 270l6-12 6 12zM196 278l5-10 5 10zM450 250l6-12 6 12zM470 260l5-10 5 10z"/></g>
-          <!-- rosa de los vientos -->
-          <g transform="translate(70 70)" stroke-width="1.4"><circle r="26"/><circle r="4"/><path d="M0-36L6-6 0 0-6-6zM0 36L6 6 0 0-6 6z" fill="#C9A227" fill-opacity=".5"/><path d="M-36 0L-6-6 0 0-6 6zM36 0L6-6 0 0 6 6z"/></g>
-          <!-- camino punteado -->
-          <path class="map-route" d="M110 232c60-10 90 20 140 10s70-60 110-50 60 50 100 40 50-40 50-40" stroke="#7A2E2A" stroke-width="3" stroke-dasharray="2 9"/>
+  <section class="split" id="invitacion" aria-labelledby="t-invitacion">
+    <div class="split-art" aria-hidden="true">
+      <svg viewBox="0 -260 600 1100" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="wall" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#e9d9b6"/><stop offset="1" stop-color="#b89f74"/></radialGradient>
+          <radialGradient id="plank" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5f9a62"/><stop offset=".6" stop-color="#3f7a4c"/><stop offset="1" stop-color="#2a5536"/></radialGradient>
+          <radialGradient id="brass" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#6e520d"/></radialGradient>
+          <clipPath id="doorclip"><circle cx="300" cy="330" r="168"/></clipPath>
+        </defs>
+        <rect y="-260" width="600" height="900" fill="url(#wall)"/><rect y="600" width="600" height="240" fill="#4a6a3c"/><path d="M0 610c100-14 200-10 300-4s200 6 300-6" stroke="#3a5530" stroke-width="3" fill="none"/>
+        <g stroke="#9c855c" stroke-width="1" opacity=".5" fill="none"><path d="M40 120c30 4 60-2 90 3M470 90c40 6 70 0 100 4M60 560c40-6 80 2 120-3M430 600c40 4 80-2 110 2"/></g>
+        <rect x="30" y="-260" width="34" height="870" fill="#6b4a2a"/><path d="M38 -260v870M54 -260v870" stroke="#4a3018" stroke-width="2"/>
+        <circle cx="300" cy="330" r="214" fill="#6b4a2a"/>
+        <circle cx="300" cy="330" r="214" fill="none" stroke="#4a3018" stroke-width="4"/>
+        <g stroke="#4a3018" stroke-width="2.5" opacity=".7"><path d="M300 116v30M451 179l-21 21M514 330h-30M451 481l-21-21M149 179l21 21M86 330h30M149 481l21-21"/></g>
+        <circle cx="300" cy="330" r="176" fill="#3a2614"/>
+        <g clip-path="url(#doorclip)">
+          <rect x="120" y="150" width="360" height="360" fill="url(#plank)"/>
+          <g stroke="#234a2e" stroke-width="3"><path d="M180 150v360M240 150v360M300 150v360M360 150v360M420 150v360"/></g>
+          <g stroke="#7fb381" stroke-width="1" opacity=".25"><path d="M196 150v360M262 150v360M318 150v360M392 150v360"/></g>
+          <circle cx="300" cy="330" r="150" fill="none" stroke="#234a2e" stroke-width="2" opacity=".6"/>
         </g>
-        <g font-family="Cinzel, Georgia, serif" fill="#5B3A1E" text-anchor="middle">
-          <text x="70" y="24" font-size="13" font-weight="700">N</text>
-          <text x="84" y="290" font-size="16" font-weight="700">La Comarca</text>
-          <text x="268" y="110" font-size="11" font-style="italic" font-family="'EB Garamond', Georgia, serif">El Bosque Viejo</text>
-          <text x="470" y="105" font-size="11" font-style="italic" font-family="'EB Garamond', Georgia, serif">Montañas Nubladas</text>
-        </g>
-        <g transform="translate(486 158)">
-          <circle r="16" fill="#C9A227" fill-opacity=".25"/>
-          <svg x="-14" y="-28" width="28" height="28" class="ink" style="color:#7A2E2A"><use href="#i-pin"/></svg>
-          <text y="26" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15" font-weight="700" fill="#7A2E2A" data-cfg="lugarNombre">Bolsón Cerrado</text>
-        </g>
+        <circle cx="300" cy="330" r="17" fill="url(#brass)"/><circle cx="300" cy="330" r="17" fill="none" stroke="#5a420a" stroke-width="1.5"/>
+        <path d="M150 548h300l20 40H130z" fill="#9b8a6d"/><path d="M130 588h340" stroke="#6e604a" stroke-width="3"/>
+        <g fill="#3f6b3a"><path d="M70 640c-10-60 20-110 60-120-10 40 0 80-20 120z"/><path d="M110 640c10-70 50-100 90-96-30 30-40 60-50 96z"/><path d="M520 640c10-60-10-110-50-124 6 44-4 84 12 124z"/></g>
+        <g fill="#f2ecdc"><circle cx="128" cy="560" r="7"/><circle cx="146" cy="572" r="6"/><circle cx="116" cy="582" r="6"/><circle cx="508" cy="566" r="7"/><circle cx="492" cy="584" r="6"/></g>
+        <g fill="#c4473f"><circle cx="160" cy="588" r="6"/><circle cx="476" cy="560" r="6"/></g>
+        <g fill="#e6b93f"><circle cx="138" cy="600" r="5"/><circle cx="520" cy="590" r="5"/></g>
       </svg>
     </div>
-
-    <div class="howto">
-      <div class="howto-item">
-        <svg class="ink howto-icon" aria-hidden="true"><use href="#i-pin"/></svg>
-        <div><h3>Dirección</h3><p><span data-cfg="direccion">Calle Ejemplo 12</span></p>
-        <a class="btn btn-wood" data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+    <div class="split-text reveal">
+      <svg class="split-rule" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="tengwar" aria-hidden="true">aE7Y`V5$ 2#6`B</p>
+      <h2 id="t-invitacion">La invitación</h2>
+      <div class="letter">
+        <p class="salute">Querido amigo, querida amiga de la Comarca:</p>
+        <p class="capitular">Por la presente, y con el permiso de mi despensa, te invito a un <strong data-cfg="nombre">Segundo desayuno en la Comarca</strong>. Habrá comida para un regimiento de hobbits, buena bebida, música, risas y quizá alguna aventura inesperada (de las que acaban antes de la cena, prometido).</p>
+        <p>Ven con hambre, con ganas de charla y, si te atreves, disfrazado de hobbit, elfo, enano, mago, orco o lo que te dicte tu corazón aventurero. <em>El disfraz es opcional; el apetito, obligatorio.</em></p>
+        <p>Llega puntual… o con la puntualidad de un mago, que es la que tú decidas. Eso sí: apúntate más abajo para que sepa cuántas sillas (y cuántas patatas) tengo que preparar.</p>
+        <blockquote class="journal">Las mejores historias empiezan con alguien llamando a una puerta redonda.</blockquote>
+        <div class="signature">
+          <p>Tuyo, con el estómago ya rugiendo,</p>
+          <p class="sign" data-cfg="anfitrion">Tu anfitrión</p>
+          <svg class="seal seal-letter" viewBox="0 0 100 100" role="img" aria-label="Sello de lacre"><use href="#seal"/></svg>
+        </div>
       </div>
-      <div class="howto-item">
-        <svg class="ink howto-icon" aria-hidden="true"><use href="#i-farol"/></svg>
-        <div><h3>Aparcamiento</h3><p data-cfg="aparcamiento">Hay sitio para aparcar en la calle.</p></div>
-      </div>
-      <div class="howto-item">
-        <svg class="ink howto-icon" aria-hidden="true"><use href="#i-espada"/></svg>
-        <div><h3>Consejos de viaje</h3><ul class="tips" id="tips"></ul></div>
-      </div>
+      <a class="btn btn-gold" href="#apuntate">Apúntate a la Compañía</a>
     </div>
-    <div class="map-embed" id="map-embed" hidden></div>
   </section>
 
-  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
+  <!-- ============================ BANQUETE ============================ -->
+  <section class="sec sec-light has-map" id="banquete" aria-labelledby="t-banquete">
+    <div class="sec-inner reveal">
+      <header class="sec-head">
+        <p class="tengwar" aria-hidden="true">1qE5$ 7YjT</p>
+        <h2 id="t-banquete">El banquete</h2>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="sec-lead">Lo que habrá en la mesa ese día. <em>En la Comarca, repetir no es de mala educación.</em></p>
+      </header>
+
+      <div class="menu-card">
+      <h3 class="menu-title">Carta de la taberna</h3>
+      <svg class="flourish flourish-dark" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="menu-sub"><em>Servido al centro, para compartir con toda la mesa</em></p>
+      <div class="menu">
+        <div class="menu-col">
+          <h3 class="menu-head"><span>De la cocina</span><i class="menu-dots"></i><svg class="ink" aria-hidden="true"><use href="#i-hoja"/></svg></h3>
+          <ul class="menu-list">
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-patata"/></svg><div><p class="dish"><span>Patatas asadas</span><i class="dots"></i></p><p class="dish-note">«¿Qué pasa con las patatas, mi amo?» Asadas, doradas y sin discusión.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-salchicha"/></svg><div><p class="dish"><span>Salchichas</span><i class="dots"></i></p><p class="dish-note">Gruesas, crujientes y en ristra, como le gustan a un hobbit.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-desayuno"/></svg><div><p class="dish"><span>Beicon y tomates de la Cima de los Vientos</span><i class="dots"></i></p><p class="dish-note">Para desayunar al raso, aunque haya prisa por seguir camino.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-queso"/></svg><div><p class="dish"><span>Tabla de quesos de los enanos</span><i class="dots"></i></p><p class="dish-note">Curados en lo más hondo de la montaña. Se cortan con hacha.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-huevo"/></svg><div><p class="dish"><span>Huevos de Gollum</span><i class="dots"></i></p><p class="dish-note">Rellenos de algo que es mejor no preguntar. Están buenísimos.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-trucha"/></svg><div><p class="dish"><span>Trucha ahumada</span><i class="dots"></i></p><p class="dish-note">Ahumada, aunque alguno la prefiera cruda y recién pescada.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-seta"/></svg><div><p class="dish"><span>Setas</span><i class="dots"></i></p><p class="dish-note">De los campos del granjero vecino. Con su permiso… más o menos.</p></div></li>
+          </ul>
+        </div>
+        <div class="menu-col">
+          <h3 class="menu-head"><span>De la despensa y la bodega</span><i class="menu-dots"></i><svg class="ink" aria-hidden="true"><use href="#i-hoja"/></svg></h3>
+          <ul class="menu-list">
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-lembas"/></svg><div><p class="dish"><span>Lembas</span><i class="dots"></i></p><p class="dish-note">Pan de viaje élfico envuelto en hoja. Con uno basta… o eso dicen.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-miel"/></svg><div><p class="dish"><span>Bizcochitos de miel de Beorn</span><i class="dots"></i></p><p class="dish-note">Esponjosos y con miel de abejas del tamaño de un pulgar.</p></div></li>
+            <li class="dish-special"><svg class="dish-icon ink" aria-hidden="true"><use href="#i-anillos"/></svg><div><p class="dish"><span>El puesto del Anillo Único</span><i class="dots"></i></p><p class="dish-note">Aros de maíz, aros de cebolla, anillas de calamar y donettes. Todo redondo; nada te vuelve invisible.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-cerveza"/></svg><div><p class="dish"><span>Cerveza</span><i class="dots"></i></p><p class="dish-note">En jarra grande, como en la mejor posada del camino.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-vino"/></svg><div><p class="dish"><span>Vino</span><i class="dots"></i></p><p class="dish-note">Tinto y blanco, dignos de la mesa de un rey elfo.</p></div></li>
+            <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-ent"/></svg><div><p class="dish"><span>Bebida de los ents</span><i class="dots"></i></p><p class="dish-note">Dicen que hace crecer. No prometemos nada.</p></div></li>
+          </ul>
+        </div>
+      </div>
+      <p class="menu-foot"><em>¿Alguna alergia o intolerancia? Dímelo en el formulario y lo tendré en cuenta en la cocina.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CÓMO IR ============================ -->
+  <section class="sec sec-light" id="como-ir" aria-labelledby="t-como-ir">
+    <div class="sec-inner reveal">
+      <header class="sec-head">
+        <p class="tengwar" aria-hidden="true">2$U7# aE7Y`V5$</p>
+        <h2 id="t-como-ir">Cómo ir</h2>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="sec-lead">El camino sigue y sigue, pero este acaba en buena mesa: así se llega a <strong data-cfg="lugarNombre">Bolsón Cerrado</strong> sin cruzar ninguna montaña.</p>
+      </header>
+
+      <div class="route">
+      <div class="old-map">
+        <svg class="map-art" viewBox="0 0 600 340" role="img" aria-labelledby="map-title">
+          <title id="map-title">Mapa dibujado a mano: un camino de puntos une la Comarca con el lugar de la fiesta</title>
+          <g fill="none" stroke="#6b4a2a" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke-width="1.6"><path d="M380 70l18-30 16 26 14-22 20 32"/><path d="M440 76l16-26 18 28"/><path d="M500 64l14-22 16 24 12-16 18 26"/><path d="M398 40l-4 10M456 50l4 10M514 42l-3 9" opacity=".6"/></g>
+            <g stroke-width="1.2"><circle cx="250" cy="70" r="9"/><circle cx="266" cy="64" r="10"/><circle cx="282" cy="72" r="9"/><circle cx="262" cy="82" r="8"/><circle cx="298" cy="66" r="8"/><circle cx="240" cy="86" r="7"/></g>
+            <path d="M330 0c-10 40 20 60 0 100s-40 60-10 110 0 90-20 130" stroke="#7d8f8a" stroke-width="2.6" opacity=".8"/>
+            <g stroke-width="1.4"><path d="M30 230c20-26 50-26 70 0M80 236c20-22 46-22 64 0M44 262c22-20 50-20 70 2"/><circle cx="64" cy="226" r="4" fill="#4F6B3A"/><circle cx="112" cy="232" r="3.5" fill="#4F6B3A"/></g>
+            <g stroke-width="1.1"><path d="M180 270l6-12 6 12zM196 278l5-10 5 10zM450 250l6-12 6 12zM470 260l5-10 5 10z"/></g>
+            <g transform="translate(70 70)" stroke-width="1.2"><circle r="26"/><circle r="4"/><path d="M0-36L6-6 0 0-6-6zM0 36L6 6 0 0-6 6z" fill="#C9A227" fill-opacity=".5"/><path d="M-36 0L-6-6 0 0-6 6zM36 0L6-6 0 0 6 6z"/></g>
+            <path class="map-route" d="M110 232c60-10 90 20 140 10s70-60 110-50 60 50 100 40 50-40 50-40" stroke="#7A2E2A" stroke-width="2.6" stroke-dasharray="2 9"/>
+          </g>
+          <g font-family="Aniron, 'EB Garamond', Georgia, serif" fill="#5B3A1E" text-anchor="middle">
+            <text x="70" y="24" font-size="12">N</text>
+            <text x="84" y="292" font-size="15">La Comarca</text>
+            <text x="268" y="110" font-size="10" font-style="italic" font-family="'EB Garamond', Georgia, serif">El Bosque Viejo</text>
+            <text x="470" y="105" font-size="10" font-style="italic" font-family="'EB Garamond', Georgia, serif">Montañas Nubladas</text>
+          </g>
+          <g transform="translate(486 158)">
+            <circle r="16" fill="#C9A227" fill-opacity=".22"/>
+            <svg x="-14" y="-28" width="28" height="28" class="ink" style="color:#7A2E2A"><use href="#i-pin"/></svg>
+            <text y="26" text-anchor="middle" font-family="Aniron, Georgia, serif" font-size="14" fill="#7A2E2A" data-cfg="lugarNombre">Bolsón Cerrado</text>
+          </g>
+        </svg>
+      </div>
+
+      <ol class="steps">
+        <li><span class="step-icon"><svg class="ink" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <div><h3>Dirección</h3><p><span data-cfg="direccion">Calle Ejemplo 12</span></p>
+          <a class="btn btn-gold btn-small" data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">→</span></a></div></li>
+        <li><span class="step-icon"><svg class="ink" aria-hidden="true"><use href="#i-farol"/></svg></span>
+          <div><h3>Aparcamiento</h3><p data-cfg="aparcamiento">Hay sitio para aparcar en la calle.</p></div></li>
+        <li><span class="step-icon"><svg class="ink" aria-hidden="true"><use href="#i-espada"/></svg></span>
+          <div><h3>Consejos de viaje</h3><ul class="tips" id="tips"></ul></div></li>
+      </ol>
+      </div>
+      <div class="map-embed" id="map-embed" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============================ PREGUNTAS ============================ -->
+  <section class="sec sec-light has-map" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="sec-inner reveal">
+      <header class="sec-head sec-head-row">
+        <h2 id="t-preguntas">Preguntas frecuentes</h2>
+        <a class="btn btn-gold" href="#apuntate">Ir al formulario</a>
+      </header>
+      <div class="faq">
+        <details><summary><span class="plus" aria-hidden="true"></span>¿Tengo que ir disfrazado?</summary><p>No, el disfraz es opcional. Pero si te animas, cualquier pueblo de la Tierra Media es bienvenido: hobbits, elfos, enanos, magos, hombres de Gondor… y algún orco simpático.</p></details>
+        <details><summary><span class="plus" aria-hidden="true"></span>¿Puedo venir acompañado?</summary><p>Claro. Al apuntarte indica cuántos seréis contándote a ti, y así nadie se queda sin silla ni sin patatas.</p></details>
+        <details><summary><span class="plus" aria-hidden="true"></span>Tengo una alergia o una intolerancia, ¿qué hago?</summary><p>Escríbela en el formulario. El anfitrión ve todas las alergias juntas y las tendrá en cuenta en la cocina.</p></details>
+        <details><summary><span class="plus" aria-hidden="true"></span>¿Puedo cambiar mi respuesta más adelante?</summary><p>Sí. Desde el mismo móvil verás tu respuesta en la sección «Apúntate» con un botón para cambiarla o cancelarla. Al apuntarte también recibes un enlace personal para hacerlo desde otro dispositivo.</p></details>
+        <details><summary><span class="plus" aria-hidden="true"></span>¿Tengo que crear una cuenta?</summary><p>No. Solo hace falta tu nombre.</p></details>
+        <details><summary><span class="plus" aria-hidden="true"></span>¿Y si me pierdo por el camino?</summary><p>Mira la sección «Cómo ir» o escribe al anfitrión: su contacto está al final de la página. Las águilas, por desgracia, no están disponibles.</p></details>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================ FORMULARIO ============================ -->
-  <section class="folio reveal" id="apuntate" aria-labelledby="t-apuntate">
-    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
-    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
-    <h2 class="ribbon" id="t-apuntate"><span>Apúntate a la Compañía</span></h2>
+  <section class="sec sec-dark sec-form" id="apuntate" aria-labelledby="t-apuntate">
+    <div class="sec-inner reveal">
+      <header class="sec-head">
+        <p class="tengwar" aria-hidden="true">7YjT 2#6`B</p>
+        <h2 id="t-apuntate">Apúntate a la Compañía</h2>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      </header>
 
-    <!-- Ya respondiste -->
-    <div class="mine" id="mine" hidden>
-      <p>Ya estás en el libro de la Compañía como <strong id="mine-name"></strong> <span id="mine-summary"></span>.</p>
-      <div class="btn-row">
-        <button type="button" class="btn btn-wood" data-action="edit">Cambiar mi respuesta</button>
-        <button type="button" class="btn btn-ghost" data-action="cancel">Cancelar mi respuesta</button>
-      </div>
-    </div>
-
-    <div class="sheet-wrap" id="sheet-wrap">
-      <div class="roller" aria-hidden="true"></div>
-      <form class="sheet" id="rsvp-form" novalidate>
-        <p class="capitular intro">Escribe tu nombre en el libro y dime si vienes. <em>No hace falta crear ninguna cuenta: basta con tu nombre.</em></p>
-
-        <div class="field">
-          <label for="f-name">Tu nombre</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Como te conocen en la Comarca">
+      <div class="card">
+        <div class="mine" id="mine" hidden>
+          <p>Ya estás en el libro de la Compañía como <strong id="mine-name"></strong> <span id="mine-summary"></span>.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-dark" data-action="edit">Cambiar mi respuesta</button>
+            <button type="button" class="btn btn-ghost" data-action="cancel">Cancelar mi respuesta</button>
+          </div>
         </div>
 
-        <fieldset class="field stamps">
-          <legend>¿Vienes?</legend>
-          <div class="stamp-row">
-            <label class="stamp stamp-si"><input type="radio" name="attending" value="si" required><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-cerveza"/></svg><span>¡Sí, allí estaré!</span></span></label>
-            <label class="stamp stamp-no"><input type="radio" name="attending" value="no"><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-hoja"/></svg><span>No podré ir</span></span></label>
-            <label class="stamp stamp-quizas"><input type="radio" name="attending" value="quizas"><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-sombrero"/></svg><span>Aún no lo sé</span></span></label>
-          </div>
-        </fieldset>
+        <div class="sheet-wrap" id="sheet-wrap">
+          <div class="roller" aria-hidden="true"></div>
+          <form class="sheet" id="rsvp-form" novalidate>
+            <p class="form-intro">Escribe tu nombre en el libro y dime si vienes. <em>No hace falta crear ninguna cuenta.</em></p>
 
-        <div class="only-coming">
-          <div class="field">
-            <label for="f-people">¿Cuántos seréis? <small>(contigo incluido)</small></label>
-            <div class="stepper">
-              <button type="button" class="btn-step" data-step="-1" aria-label="Uno menos">−</button>
-              <input id="f-people" name="people" type="number" inputmode="numeric" min="1" max="12" value="1">
-              <button type="button" class="btn-step" data-step="1" aria-label="Uno más">+</button>
+            <div class="field">
+              <label for="f-name">Tu nombre</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Como te conocen en la Comarca">
             </div>
-          </div>
 
-          <div class="field">
-            <label for="f-allergies">Alergias o intolerancias <small>(tuyas o de quien venga contigo)</small></label>
-            <input id="f-allergies" name="allergies" type="text" maxlength="300" placeholder="Ninguna, como buen hobbit">
-          </div>
+            <fieldset class="field stamps">
+              <legend>¿Vienes?</legend>
+              <div class="stamp-row">
+                <label class="stamp stamp-si"><input type="radio" name="attending" value="si" required><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-cerveza"/></svg><span>Sí, allí estaré</span></span></label>
+                <label class="stamp stamp-no"><input type="radio" name="attending" value="no"><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-hoja"/></svg><span>No podré ir</span></span></label>
+                <label class="stamp stamp-quizas"><input type="radio" name="attending" value="quizas"><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-sombrero"/></svg><span>Aún no lo sé</span></span></label>
+              </div>
+            </fieldset>
 
-          <div class="field">
-            <label for="f-character">¿Qué personaje serás? <small>(opcional)</small></label>
-            <input id="f-character" name="character" type="text" maxlength="80" list="characters" placeholder="Hobbit, elfa, enano, maga…">
-            <datalist id="characters">
-              <option value="Hobbit"><option value="Elfo"><option value="Elfa"><option value="Enano"><option value="Enana">
-              <option value="Mago"><option value="Maga"><option value="Hombre de Gondor"><option value="Mujer de Rohan"><option value="Orco"><option value="Montaraz"><option value="Ent"><option value="Sorpresa">
-            </datalist>
-            <div class="chips" role="group" aria-label="Sugerencias de personaje">
-              <button type="button" class="chip">Hobbit</button><button type="button" class="chip">Elfo</button><button type="button" class="chip">Enano</button><button type="button" class="chip">Mago</button><button type="button" class="chip">Hombre de Gondor</button><button type="button" class="chip">Orco</button><button type="button" class="chip">Sorpresa</button>
+            <div class="only-coming">
+              <div class="field">
+                <label for="f-people">¿Cuántos seréis? <small>(contigo incluido)</small></label>
+                <div class="stepper">
+                  <button type="button" class="btn-step" data-step="-1" aria-label="Uno menos">−</button>
+                  <input id="f-people" name="people" type="number" inputmode="numeric" min="1" max="12" value="1">
+                  <button type="button" class="btn-step" data-step="1" aria-label="Uno más">+</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-allergies">Alergias o intolerancias <small>(tuyas o de quien venga contigo)</small></label>
+                <input id="f-allergies" name="allergies" type="text" maxlength="300" placeholder="Ninguna, como buen hobbit">
+              </div>
+
+              <div class="field">
+                <label for="f-character">¿Qué personaje serás? <small>(opcional)</small></label>
+                <input id="f-character" name="character" type="text" maxlength="80" list="characters" placeholder="Hobbit, elfa, enano, maga…">
+                <datalist id="characters">
+                  <option value="Hobbit"><option value="Elfo"><option value="Elfa"><option value="Enano"><option value="Enana">
+                  <option value="Mago"><option value="Maga"><option value="Hombre de Gondor"><option value="Mujer de Rohan"><option value="Orco"><option value="Montaraz"><option value="Ent"><option value="Sorpresa">
+                </datalist>
+                <div class="chips" role="group" aria-label="Sugerencias de personaje">
+                  <button type="button" class="chip">Hobbit</button><button type="button" class="chip">Elfo</button><button type="button" class="chip">Enano</button><button type="button" class="chip">Mago</button><button type="button" class="chip">Hombre de Gondor</button><button type="button" class="chip">Orco</button><button type="button" class="chip">Sorpresa</button>
+                </div>
+              </div>
             </div>
+
+            <div class="field">
+              <label for="f-message">¿Algo que quieras decirle al anfitrión? <small>(opcional)</small></label>
+              <textarea id="f-message" name="message" rows="3" maxlength="1000" placeholder="Un saludo, una canción, una petición de patatas extra…"></textarea>
+            </div>
+
+            <div class="hp" aria-hidden="true"><label>No rellenes esto <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-dark btn-big" id="submit-btn">Firmar en el libro</button>
+              <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Dejarlo como estaba</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="welcome" id="welcome" hidden tabindex="-1" aria-live="polite">
+          <svg class="seal seal-big" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
+          <h3 id="welcome-title">¡Bienvenido a la Compañía!</h3>
+          <p id="welcome-text"></p>
+          <div class="edit-link">
+            <p><em>Guarda este enlace si quieres cambiar tu respuesta desde otro móvil u ordenador:</em></p>
+            <div class="copy-row"><input type="text" id="edit-url" readonly aria-label="Tu enlace personal para cambiar la respuesta"><button type="button" class="btn btn-ghost" id="copy-edit">Copiar</button></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-dark" data-action="edit">Cambiar mi respuesta</button>
+            <button type="button" class="btn btn-ghost" data-action="cancel">Cancelar mi respuesta</button>
           </div>
         </div>
-
-        <div class="field">
-          <label for="f-message">¿Algo que quieras decirle al anfitrión? <small>(opcional)</small></label>
-          <textarea id="f-message" name="message" rows="3" maxlength="1000" placeholder="Un saludo, una canción, una petición de patatas extra…"></textarea>
-        </div>
-
-        <!-- Campo trampa para robots: las personas no lo ven -->
-        <div class="hp" aria-hidden="true"><label>No rellenes esto <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-        <p class="form-error" id="form-error" role="alert"></p>
-        <div class="btn-row">
-          <button type="submit" class="btn btn-wood btn-big" id="submit-btn">Firmar en el libro</button>
-          <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Dejarlo como estaba</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- Confirmación -->
-    <div class="welcome" id="welcome" hidden tabindex="-1" aria-live="polite">
-      <svg class="seal seal-big" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
-      <h3 id="welcome-title">¡Bienvenido a la Compañía!</h3>
-      <p id="welcome-text"></p>
-      <div class="edit-link">
-        <p><em>Guarda este enlace si quieres cambiar tu respuesta desde otro móvil u ordenador:</em></p>
-        <div class="copy-row"><input type="text" id="edit-url" readonly aria-label="Tu enlace personal para cambiar la respuesta"><button type="button" class="btn btn-ghost" id="copy-edit">Copiar</button></div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-wood" data-action="edit">Cambiar mi respuesta</button>
-        <button type="button" class="btn btn-ghost" data-action="cancel">Cancelar mi respuesta</button>
       </div>
     </div>
   </section>
 
-  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
-
   <!-- ============================ LA COMPAÑÍA ============================ -->
-  <section class="folio reveal" id="compania" aria-labelledby="t-compania">
-    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
-    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
-    <h2 class="ribbon" id="t-compania"><span>La Compañía</span></h2>
-    <p class="counter" aria-live="polite">Ya somos <strong id="count">0</strong> en la Compañía</p>
-    <div class="ledger">
-      <svg class="ink marginalia m-farol" aria-hidden="true"><use href="#i-farol"/></svg>
-      <ol id="company-list" class="ledger-list"></ol>
-      <p class="ledger-empty" id="company-empty">Aún no ha firmado nadie. <em>¡Sé el primero en unirte a la Compañía!</em></p>
+  <section class="sec sec-light has-map" id="compania" aria-labelledby="t-compania">
+    <div class="sec-inner reveal">
+      <header class="sec-head">
+        <p class="tengwar" aria-hidden="true">aE7Y`V5$ 1qE5$</p>
+        <h2 id="t-compania">La Compañía</h2>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      </header>
+      <p class="counter" aria-live="polite">Ya somos <strong id="count">0</strong> en la Compañía</p>
+      <div class="ledger">
+        <ol id="company-list" class="ledger-list"></ol>
+        <p class="ledger-empty" id="company-empty">Aún no ha firmado nadie. <em>Sé el primero en unirte a la Compañía.</em></p>
+      </div>
     </div>
   </section>
 </main>
 
 <!-- ============================ PIE ============================ -->
 <footer class="footer">
-  <svg class="footer-ring" viewBox="0 0 120 60" aria-hidden="true"><use href="#ring"/></svg>
-  <p class="farewell">Que tu despensa nunca esté vacía,<br>y que todos tus caminos acaben en buena mesa.</p>
-  <p class="contact">¿Dudas? Escribe a <span data-cfg="anfitrion">tu anfitrión</span>: <span id="contact-links"></span></p>
-  <p class="footer-small"><a href="#anfitrion" id="host-link">Rincón del anfitrión</a></p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg class="footer-door" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="#6b4a2a" stroke="#C9A227" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="39" fill="#3f7a4c"/>
+        <path d="M30 14v72M40 11v78M50 11v78M60 11v78M70 14v72" stroke="#234a2e" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="4" fill="#C9A227"/>
+      </svg>
+      <p class="footer-name" data-cfg="nombre">Segundo desayuno en la Comarca</p>
+    </div>
+    <div>
+      <h2 class="footer-head">Contacto</h2>
+      <p>Escribe a <span data-cfg="anfitrion">tu anfitrión</span>:<br><span id="contact-links"></span></p>
+      <p><em><span data-cfg="lugarNombre">Bolsón Cerrado</span></em><br><span data-cfg="direccion">Calle Ejemplo 12</span><br><a data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a></p>
+    </div>
+    <div>
+      <h2 class="footer-head">Enlaces</h2>
+      <ul class="footer-links">
+        <li><a href="#invitacion">La invitación</a></li><li><a href="#banquete">El banquete</a></li><li><a href="#apuntate">Apúntate</a></li><li><a href="#compania">La Compañía</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <svg class="footer-ring" viewBox="0 0 120 60" aria-hidden="true"><use href="#ring"/></svg>
+    <p class="farewell">Que tu despensa nunca esté vacía y que todos tus caminos acaben en buena mesa.</p>
+    <p class="footer-small"><a href="#anfitrion" id="host-link">Rincón del anfitrión</a></p>
+  </div>
 </footer>
+</div>
 
 <!-- ============================ PANEL ANFITRIÓN ============================ -->
 <dialog class="panel" id="panel" aria-labelledby="panel-title">
@@ -487,7 +528,7 @@
       <p class="demo-note" id="demo-note" hidden><em>Modo de prueba: la clave es <strong>demo</strong>. Las respuestas solo existen en este navegador; al publicar en Netlify se guardan de verdad.</em></p>
       <div class="field"><label for="host-pass">Clave</label><input type="password" id="host-pass" autocomplete="current-password" required></div>
       <p class="form-error" id="login-error" role="alert"></p>
-      <button type="submit" class="btn btn-wood">Entrar</button>
+      <button type="submit" class="btn btn-dark">Entrar</button>
     </form>
     <div id="host-data" hidden>
       <div class="stats">
@@ -498,7 +539,7 @@
       <h3>Alergias e intolerancias</h3>
       <ul id="allergy-list" class="allergy-list"></ul>
       <div class="btn-row">
-        <button type="button" class="btn btn-wood" id="dl-csv">Descargar para Excel (CSV)</button>
+        <button type="button" class="btn btn-dark" id="dl-csv">Descargar para Excel (CSV)</button>
         <button type="button" class="btn btn-ghost" id="refresh-host">Actualizar</button>
         <button type="button" class="btn btn-ghost" id="logout">Salir</button>
       </div>

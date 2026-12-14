@@ -116,12 +116,33 @@
   /* ---------------------------------------------------------------
      Puerta, estrellas, luciérnagas, aparición al hacer scroll
      --------------------------------------------------------------- */
+  /* Pantalla inicial con la puerta redonda.
+     Se muestra una vez por visita; se salta si se llega con un enlace
+     personal (#editar) o al panel (#anfitrion). */
+  const portal = $("#portal");
+  const site = $("#site");
   const door = $(".door");
+  const skipPortal = /^#(editar=|anfitrion)/.test(location.hash) || sessionStorage.getItem("portal-visto");
+  if (!skipPortal) {
+    portal.hidden = false;
+    document.body.classList.add("portal-open");
+    site.inert = true;
+    setTimeout(() => door.focus({ preventScroll: true }), 50);
+  }
   door.addEventListener("click", () => {
-    const open = door.classList.toggle("open");
-    door.setAttribute("aria-pressed", String(open));
-    door.setAttribute("aria-label", open ? "Cerrar la puerta redonda" : "Llamar a la puerta redonda");
-    $(".door-hint").hidden = true;
+    if (portal.classList.contains("entering")) return;
+    door.classList.add("open");
+    portal.classList.add("entering");
+    try { sessionStorage.setItem("portal-visto", "1"); } catch {}
+    const enter = () => {
+      document.body.classList.remove("portal-open");
+      site.inert = false;
+      portal.classList.add("leaving");
+      window.scrollTo(0, 0);
+      $(".hero-title").focus({ preventScroll: true });
+      setTimeout(() => { portal.hidden = true; }, 1500);
+    };
+    setTimeout(enter, reduceMotion ? 0 : 1300);
   });
 
   const stars = $(".stars");

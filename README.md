@@ -40,5 +40,5 @@ Si cambias el nombre de la fiesta, regenera `site/og-image.jpg` (necesitas Node 
 
 ```bash
 python3 -m http.server 8765 --directory site &
-node herramientas/generar-og.js
+node herramientas/generar-og.cjs
 ```
