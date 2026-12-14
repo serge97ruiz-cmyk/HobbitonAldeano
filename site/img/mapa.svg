@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <g fill="none" stroke="#5B3A1E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M520 90l22-38 20 32 18-28 24 40M590 100l20-34 22 36M650 84l18-30 20 30 16-22 22 34M560 150l20-30 18 28 16-22 22 34"/>
+    <path d="M300 0c-14 60 28 90 0 150s-60 90-14 160-2 140-30 200-10 60 0 90" stroke-width="4" opacity=".8"/>
+    <g stroke-width="1.6"><circle cx="160" cy="110" r="12"/><circle cx="180" cy="100" r="14"/><circle cx="200" cy="114" r="12"/><circle cx="174" cy="126" r="11"/><circle cx="218" cy="102" r="10"/><circle cx="144" cy="128" r="9"/></g>
+    <g stroke-width="1.6"><circle cx="620" cy="420" r="12"/><circle cx="640" cy="410" r="14"/><circle cx="660" cy="424" r="12"/><circle cx="634" cy="436" r="11"/></g>
+    <path d="M60 380c30-36 70-36 100 0M120 390c30-30 64-30 92 0M70 420c32-28 70-28 100 2" stroke-width="2"/>
+    <path d="M150 390c90-20 130 30 200 14s100-80 160-70 90 70 150 56" stroke="#7A2E2A" stroke-width="3" stroke-dasharray="3 12"/>
+    <g transform="translate(700 520)" stroke-width="1.6"><circle r="34"/><path d="M0-48L8-8 0 0-8-8zM0 48L8 8 0 0-8 8zM-48 0L-8-8 0 0-8 8zM48 0L8-8 0 0 8 8z"/></g>
+    <path d="M430 560c20-10 40-10 60 0s40 10 60 0M420 580c20-10 40-10 60 0s40 10 60 0" stroke-width="1.4"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" fill="#5B3A1E" font-size="22" text-anchor="middle">
+    <text x="120" y="470">La Comarca</text><text x="610" y="210">Las montañas</text><text x="180" y="160">El bosque</text>
+  </g>
+</svg>

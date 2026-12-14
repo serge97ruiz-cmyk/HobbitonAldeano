@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Segundo desayuno en la Comarca · Confirma tu asistencia</title>
+<meta name="description" content="Estás invitado a una fiesta en la Tierra Media: banquete, disfraces y buena compañía. Confirma tu asistencia y únete a la Compañía.">
+<meta name="theme-color" content="#2F4A2A">
+
+<!-- Vista previa al compartir (WhatsApp, Telegram…). __SITE_URL__ se rellena solo al publicar en Netlify. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Segundo desayuno en la Comarca">
+<meta property="og:title" content="Segundo desayuno en la Comarca">
+<meta property="og:description" content="Una invitación a la Tierra Media: banquete, disfraces y buena compañía. ¡Apúntate a la Compañía!">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una puerta redonda verde en una colina, al atardecer, con el título de la fiesta en letras doradas">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#apuntate">Saltar al formulario de asistencia</a>
+
+<!-- ============ Ilustraciones reutilizables (trazo de tinta) ============ -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e48a"/><stop offset=".4" stop-color="#C9A227"/>
+      <stop offset=".72" stop-color="#8a6912"/><stop offset="1" stop-color="#efd06a"/>
+    </linearGradient>
+    <radialGradient id="g-wax" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#b0524a"/><stop offset=".55" stop-color="#7A2E2A"/><stop offset="1" stop-color="#4e1a17"/>
+    </radialGradient>
+    <path id="ivy-leaf" d="M0 0C-5-1-10-6-9-12c3 1 5 1 6-1 1 3 2 4 3 4 1 0 2-1 3-4 1 2 3 2 6 1 1 6-4 11-9 12z"/>
+  </defs>
+
+  <symbol id="i-patata" viewBox="0 0 48 48"><path d="M9 27c-1-9 7-16 16-15 9 0 15 6 14 14-1 8-8 12-16 12S10 34 9 27z"/><path d="M17 22h.1M27 18h.1M31 29h.1M20 31h.1" stroke-width="3"/></symbol>
+  <symbol id="i-salchicha" viewBox="0 0 48 48"><path d="M7 29c3 7 22 9 32-3 2-3-1-6-4-4-7 7-18 8-24 3-3-1-5 1-4 4z"/><path d="M7 30l-3 3M38 22l3-4"/><path d="M14 31c4 2 10 2 15-1" opacity=".6"/></symbol>
+  <symbol id="i-desayuno" viewBox="0 0 48 48"><circle cx="15" cy="28" r="9"/><path d="M11 19l4 2 4-3M15 21v-4"/><path d="M27 19c3 3 6-2 9 1s5-2 8 1v9c-3-3-5 2-8-1s-6 2-9-1z"/><path d="M27 24c3 3 6-2 9 1s5-2 8 1" opacity=".6"/></symbol>
+  <symbol id="i-queso" viewBox="0 0 48 48"><path d="M5 30L35 15l8 7z"/><path d="M5 30l38-8v12L5 41z"/><circle cx="15" cy="35" r="2"/><circle cx="31" cy="30" r="2.5"/><circle cx="23" cy="27" r="1.3"/></symbol>
+  <symbol id="i-huevo" viewBox="0 0 48 48"><path d="M18 9c5 0 9 9 9 15a9 9 0 0 1-18 0c0-6 4-15 9-15z"/><path d="M27 21c2-3 4-4 6-4 4 0 7 7 7 12a7 7 0 0 1-13 4"/><path d="M14 20c1-2 2-4 4-5" opacity=".6"/></symbol>
+  <symbol id="i-trucha" viewBox="0 0 48 48"><path d="M5 24c8-9 22-9 30 0-8 9-22 9-30 0z"/><path d="M35 24l8-7v14z"/><circle cx="12" cy="22" r="1" fill="currentColor"/><path d="M19 19c2 3 2 7 0 10M25 18c-3 2-3 4 0 6" opacity=".7"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 48 48"><path d="M7 25c0-9 8-15 17-15s17 6 17 15z"/><path d="M19 25v11c0 3 10 3 10 0V25"/><circle cx="17" cy="18" r="2"/><circle cx="28" cy="15" r="1.6"/><circle cx="33" cy="21" r="1.6"/><path d="M6 40c8-2 28-2 36 0" opacity=".6"/></symbol>
+  <symbol id="i-lembas" viewBox="0 0 48 48"><path d="M24 4c11 7 17 17 0 40C7 21 13 11 24 4z"/><path d="M24 7v34" opacity=".6"/><rect x="15" y="19" width="18" height="13" rx="2"/><path d="M15 25h18" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-miel" viewBox="0 0 48 48"><path d="M14 19h20l-2 3c4 3 5 7 4 12-1 5-6 7-12 7s-11-2-12-7c-1-5 0-9 4-12z"/><path d="M12 14h24v5H12z"/><path d="M31 14l6-10"/><path d="M20 22v6c0 2 2 2 2 0v-3" opacity=".7"/></symbol>
+  <symbol id="i-anillos" viewBox="0 0 48 48"><circle cx="16" cy="24" r="10"/><circle cx="16" cy="24" r="4.5"/><circle cx="32" cy="24" r="10"/><circle cx="32" cy="24" r="4.5"/></symbol>
+  <symbol id="i-cerveza" viewBox="0 0 48 48"><path d="M10 15h21v26H10z"/><path d="M31 20h5a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-5"/><path d="M9 15c0-4 4-6 7-4 2-3 7-3 9 0 3-2 7 0 6 4"/><path d="M16 21v14M24 21v14" opacity=".6"/></symbol>
+  <symbol id="i-vino" viewBox="0 0 48 48"><path d="M15 6h18c1 10-3 17-9 17S14 16 15 6z"/><path d="M24 23v14M16 41h16"/><path d="M16 13c5 2 11 2 16 0" opacity=".6"/></symbol>
+  <symbol id="i-ent" viewBox="0 0 48 48"><path d="M13 17h22l-3 25H16z"/><path d="M24 17c0-6 3-11 10-12-1 6-4 9-10 10"/><path d="M24 15c-1-4-4-7-9-7 1 5 4 7 9 7"/><path d="M15 27h18" opacity=".6"/></symbol>
+  <symbol id="i-pipa" viewBox="0 0 48 48"><path d="M5 16l23 10"/><path d="M27 24h13v6c0 5-3 8-6.5 8S27 35 27 30z"/><path d="M34 20c-2-3 2-5 0-8s2-5 0-8" opacity=".7"/></symbol>
+  <symbol id="i-espada" viewBox="0 0 48 48"><path d="M16 32L38 10l-1 7-17 19z"/><path d="M10 28l10 10"/><path d="M14 34l-6 6"/><circle cx="6.5" cy="41.5" r="1.8"/></symbol>
+  <symbol id="i-farol" viewBox="0 0 48 48"><path d="M18 13h12l3 6v15l-3 4H18l-3-4V19z"/><path d="M15 19h18M15 34h18M21 9h6v4h-6zM24 4v5"/><path d="M24 22c3 3 3 7 0 9-3-2-3-6 0-9z"/></symbol>
+  <symbol id="i-pan" viewBox="0 0 48 48"><path d="M6 30c0-9 8-14 18-14s18 5 18 14c0 4-4 6-18 6S6 34 6 30z"/><path d="M16 20l-3 6M24 18l-3 7M32 20l-3 6"/></symbol>
+  <symbol id="i-maiz" viewBox="0 0 48 48"><path d="M24 7c6 4 7 18 0 30-7-12-6-26 0-30z"/><path d="M20 15h8M19 21h10M19 27h10M21 32h6M24 8v28" opacity=".7"/><path d="M24 38c-4-8-10-10-14-9 3 6 8 10 14 12M24 38c4-8 10-10 14-9-3 6-8 10-14 12"/></symbol>
+  <symbol id="i-sombrero" viewBox="0 0 48 48"><path d="M5 37c9 4 29 4 38 0"/><path d="M12 35c4-8 7-17 10-28 3 5 4 8 9 12-2 5-1 10 6 15"/><path d="M14 30c6 2 14 2 20 0"/></symbol>
+  <symbol id="i-hoja" viewBox="0 0 48 48"><path d="M8 40C8 20 22 8 40 8c0 18-12 32-32 32z"/><path d="M8 40L30 18M17 31h7M23 25v-6" opacity=".7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S10 28 10 19a14 14 0 0 1 28 0c0 9-14 25-14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
+
+  <!-- Hiedra para las esquinas -->
+  <symbol id="ivy" viewBox="0 0 120 120">
+    <g fill="none" stroke="#2F4A2A" stroke-width="2.2" stroke-linecap="round">
+      <path d="M3 3c18 5 28 13 37 27s20 23 36 27"/>
+      <path d="M3 3c5 20 3 36 11 51s9 31 3 52"/>
+      <path d="M40 30c6-2 10-7 11-14M14 54c-6 2-9 7-9 13" />
+    </g>
+    <g fill="#4F6B3A" stroke="#2F4A2A" stroke-width=".9">
+      <use href="#ivy-leaf" transform="translate(22 14) rotate(-20)"/>
+      <use href="#ivy-leaf" transform="translate(52 17) rotate(30) scale(.9)"/>
+      <use href="#ivy-leaf" transform="translate(48 44) rotate(160) scale(1.05)"/>
+      <use href="#ivy-leaf" transform="translate(76 58) rotate(110) scale(.85)"/>
+      <use href="#ivy-leaf" transform="translate(14 30) rotate(-80) scale(.95)"/>
+      <use href="#ivy-leaf" transform="translate(5 68) rotate(-110) scale(.9)"/>
+      <use href="#ivy-leaf" transform="translate(22 82) rotate(60) scale(.85)"/>
+      <use href="#ivy-leaf" transform="translate(14 104) rotate(-100) scale(.75)"/>
+    </g>
+    <g fill="#2F4A2A" opacity=".55">
+      <use href="#ivy-leaf" transform="translate(34 34) rotate(200) scale(.6)"/>
+      <use href="#ivy-leaf" transform="translate(9 46) rotate(-150) scale(.55)"/>
+    </g>
+  </symbol>
+
+  <!-- Anillo dorado -->
+  <symbol id="ring" viewBox="0 0 120 60">
+    <ellipse cx="60" cy="31" rx="27" ry="14" fill="none" stroke="#6b500d" stroke-width="8" opacity=".35"/>
+    <ellipse cx="60" cy="30" rx="27" ry="14" fill="none" stroke="url(#g-gold)" stroke-width="6.5"/>
+    <ellipse cx="60" cy="30" rx="23.5" ry="10.8" fill="none" stroke="#7a5a10" stroke-width="1" opacity=".7"/>
+    <ellipse cx="60" cy="30" rx="29.8" ry="16.6" fill="none" stroke="#fff3b8" stroke-width="1" stroke-dasharray="18 160" stroke-dashoffset="-6" opacity=".9"/>
+  </symbol>
+
+  <!-- Sello de lacre -->
+  <symbol id="seal" viewBox="0 0 100 100">
+    <path fill="url(#g-wax)" d="M92.8 50.0C92.9 53.9 90.7 57.6 89.9 61.7C89.1 65.8 90.1 71.1 87.9 74.4C85.7 77.6 80.1 78.3 76.9 81.0C73.6 83.6 71.8 88.3 68.4 90.3C64.9 92.2 60.2 92.6 56.1 92.6C52.1 92.7 48.2 90.9 44.2 90.5C40.1 90.1 35.2 91.7 31.7 90.1C28.2 88.5 26.4 83.6 23.3 80.8C20.3 78.1 15.5 76.7 13.4 73.5C11.3 70.3 11.4 65.5 10.7 61.5C9.9 57.6 9.3 54.0 8.9 50.0C8.5 46.0 7.9 41.9 8.3 37.8C8.7 33.6 8.6 28.1 11.1 25.0C13.5 21.8 19.3 20.9 22.9 18.7C26.5 16.5 29.1 13.9 32.5 11.7C36.0 9.5 39.6 7.0 43.6 5.6C47.6 4.2 52.6 2.7 56.7 3.3C60.9 4.0 64.9 7.2 68.5 9.5C72.1 11.8 74.8 14.8 78.3 17.3C81.9 19.8 88.0 20.9 89.8 24.4C91.6 27.9 88.7 34.2 89.2 38.5C89.7 42.8 92.7 46.1 92.8 50.0Z"/>
+    <circle cx="50" cy="49" r="30" fill="none" stroke="#4e1a17" stroke-width="2.5" opacity=".7"/>
+    <circle cx="50" cy="49" r="26" fill="none" stroke="#c46a5f" stroke-width="1" opacity=".5"/>
+    <g fill="#5c1f1b" opacity=".75"><use href="#ivy-leaf" transform="translate(50 82) scale(.55)"/><use href="#ivy-leaf" transform="translate(50 17) rotate(180) scale(.55)"/></g>
+    <text x="50" y="62" text-anchor="middle" font-family="'Cinzel Decorative', Georgia, serif" font-weight="700" font-size="38" fill="#4a1714">H</text>
+    <text x="49" y="60.5" text-anchor="middle" font-family="'Cinzel Decorative', Georgia, serif" font-weight="700" font-size="38" fill="#c4675c" opacity=".55">H</text>
+  </symbol>
+</svg>
+
+<div class="fireflies" aria-hidden="true"></div>
+
+<!-- ============================ CABECERA ============================ -->
+<header class="hero" id="inicio">
+  <div class="stars" aria-hidden="true"></div>
+  <h1 class="hero-title">
+    <span class="hero-pre" data-cfg="antetitulo">Estás invitado a un</span>
+    <span class="hero-name" data-cfg="nombre">Segundo desayuno en la Comarca</span>
+  </h1>
+
+  <div class="scene">
+    <svg class="scene-art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".35" stop-color="#ffc56b" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a52" stop-opacity="0"/></radialGradient>
+        <radialGradient id="win" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e08a2c"/></radialGradient>
+        <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8a4c"/><stop offset="1" stop-color="#4F6B3A"/></linearGradient>
+        <linearGradient id="hill0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ba06a"/><stop offset="1" stop-color="#6e8752"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#5B3A1E"/></linearGradient>
+      </defs>
+      <circle cx="610" cy="300" r="150" fill="url(#sun)"/>
+      <!-- colinas lejanas -->
+      <path d="M-800 600V340L-700 340C-500 300 -300 330 -100 320S160 270 300 290 520 300 640 270 820 290 1000 300 1300 290 1600 300V600z" fill="url(#hill0)" opacity=".9"/>
+      <g fill="#5f7a45" opacity=".8">
+        <path d="M95 300c-6-30 6-52 22-52s28 22 22 52z"/><path d="M118 300v14" stroke="#4a3520" stroke-width="4"/>
+        <path d="M700 292c-5-26 5-44 18-44s24 18 18 44z"/><path d="M718 292v12" stroke="#4a3520" stroke-width="4"/>
+      </g>
+      <!-- chimenea y humo -->
+      <g class="chimney">
+        <path d="M512 236h30l-2 50h-26z" fill="#8a7458" stroke="#4a3520" stroke-width="2"/>
+        <path d="M508 230h38v9h-38z" fill="#6e5a43" stroke="#4a3520" stroke-width="2"/>
+        <path d="M517 248h8M530 258h9M517 270h10" stroke="#5e4a35" stroke-width="2" stroke-linecap="round"/>
+        <g class="smoke" fill="#f4ecdc">
+          <circle cx="527" cy="218" r="9"/><circle cx="533" cy="200" r="12"/><circle cx="527" cy="178" r="15"/>
+        </g>
+      </g>
+      <!-- colina principal -->
+      <path d="M-800 600V480L-700 470c260-40 450-80 600-160 120-64 210-92 300-92s185 30 300 92c150 80 340 118 600 160L1600 500V600z" fill="url(#hill1)"/>
+      <path d="M130 360c60-40 120-80 180-110M560 270c60 30 110 60 170 92" stroke="#7d9a5a" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+      <!-- ventana redonda -->
+      <g>
+        <circle cx="225" cy="392" r="38" fill="#8a7458" stroke="#4a3520" stroke-width="2.5"/>
+        <circle cx="225" cy="392" r="28" fill="url(#win)"/>
+        <path d="M225 364v56M197 392h56" stroke="#5B3A1E" stroke-width="4"/>
+        <path d="M188 420h74" stroke="#5B3A1E" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#b53d3a"><circle cx="196" cy="414" r="5"/><circle cx="208" cy="411" r="4.5"/><circle cx="244" cy="412" r="5"/></g>
+        <g fill="#f2d14f"><circle cx="220" cy="413" r="4.5"/><circle cx="256" cy="414" r="4"/></g>
+      </g>
+      <!-- marco de piedra de la puerta -->
+      <circle cx="400" cy="362" r="116" fill="#8d7a5c" stroke="#4a3520" stroke-width="3"/>
+      <g stroke="#5e4a35" stroke-width="2.2" stroke-linecap="round" opacity=".8">
+        <path d="M400 246v18M462 262l-9 15M508 304l-15 9M524 362h-18M338 262l9 15M292 304l15 9M276 362h18M300 432l14-7M500 432l-14-7"/>
+      </g>
+      <circle cx="400" cy="362" r="98" fill="#2a1a0c"/>
+      <!-- camino -->
+      <path d="M352 468c-10 40-60 90-150 132h260c-40-40-60-90-50-132z" fill="#c9b07a" opacity=".85"/>
+      <path d="M352 468c-10 40-60 90-150 132M410 468c-10 42 10 92 52 132" stroke="#8d7550" stroke-width="2" fill="none" stroke-dasharray="4 7" opacity=".6"/>
+      <path d="M330 470h140" stroke="#6e5a43" stroke-width="7" stroke-linecap="round"/>
+      <!-- banco de madera -->
+      <g stroke="#3d2712" stroke-width="2">
+        <path d="M560 470h110v10H560z" fill="url(#wood)"/>
+        <path d="M564 452h102v8H564z" fill="url(#wood)"/>
+        <path d="M570 480v26M660 480v26M572 460v10M658 460v10" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- jarra en el banco -->
+      <path d="M640 452h14v18h-14z" fill="#c9a96b" stroke="#3d2712" stroke-width="1.6"/>
+      <!-- flores silvestres -->
+      <g class="flowers">
+        <g stroke="#2F4A2A" stroke-width="2" stroke-linecap="round"><path d="M120 520v-22M132 526v-30M146 520v-18M90 540v-24M690 530v-26M705 534v-20M720 528v-30M520 528v-22M300 540v-20"/></g>
+        <g fill="#f2d14f"><circle cx="120" cy="496" r="5"/><circle cx="705" cy="512" r="5"/><circle cx="300" cy="518" r="4"/></g>
+        <g fill="#b53d3a"><circle cx="132" cy="494" r="5.5"/><circle cx="690" cy="502" r="5.5"/><circle cx="520" cy="504" r="5"/></g>
+        <g fill="#f7f1e3"><circle cx="146" cy="500" r="4.5"/><circle cx="90" cy="514" r="5"/><circle cx="720" cy="496" r="5"/></g>
+        <g fill="#8a6bb0"><circle cx="108" cy="512" r="4"/><circle cx="735" cy="520" r="4"/></g>
+      </g>
+      <!-- primer plano -->
+      <path d="M-800 600V552L-700 552c200-16 420-10 640 8 210 18 460 22 860-8L1600 540V600z" fill="#2F4A2A"/>
+      <g stroke="#4F6B3A" stroke-width="2" stroke-linecap="round" opacity=".9">
+        <path d="M40 566l-6-14M46 566l2-16M52 566l7-12M250 574l-5-12M256 574l3-14M560 572l-4-14M566 572l4-12M760 568l-5-14M766 568l3-13"/>
+      </g>
+    </svg>
+
+    <button type="button" class="door" aria-pressed="false" aria-label="Llamar a la puerta redonda">
+      <span class="door-light" aria-hidden="true"><span class="door-welcome">¡Adelante!</span></span>
+      <span class="door-leaf" aria-hidden="true"><span class="door-knob"></span></span>
+    </button>
+    <p class="door-hint" aria-hidden="true">Toca la puerta</p>
+  </div>
+
+  <div class="hero-ground">
+    <div class="scroll-banner reveal">
+      <div class="scroll-paper">
+        <p class="when"><span data-cfg="fechaTexto">Sábado, 20 de febrero de 2027</span><br><strong data-cfg="horaTexto">a las 11:00</strong></p>
+        <p class="where"><span data-cfg="lugarNombre">Bolsón Cerrado</span><br><a data-cfg-href="mapa" href="#como-ir" target="_blank" rel="noopener"><span data-cfg="direccion">Calle Ejemplo 12</span></a></p>
+        <button type="button" class="link-btn" id="add-calendar">Añadir a mi calendario</button>
+      </div>
+    </div>
+
+    <div class="countdown reveal" role="timer" aria-live="off" aria-label="Cuenta atrás hasta la fiesta">
+      <svg class="hourglass" viewBox="0 0 60 100" aria-hidden="true">
+        <path d="M8 6h44M8 94h44" stroke="#5B3A1E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M14 10c0 22 13 28 13 40S14 68 14 90h32c0-22-13-28-13-40s13-18 13-40z" fill="#fbf3df" stroke="#5B3A1E" stroke-width="2.5"/>
+        <path class="sand-top" d="M18 22h24c-2 10-10 18-12 24-2-6-10-14-12-24z" fill="#C9A227"/>
+        <path class="sand-stream" d="M30 50v32" stroke="#C9A227" stroke-width="1.6" stroke-dasharray="2 3"/>
+        <path class="sand-bottom" d="M17 89c2-9 7-14 13-15 6 1 11 6 13 15z" fill="#C9A227"/>
+      </svg>
+      <div class="cd-units">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">días</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">horas</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">minutos</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">segundos</span></div>
+      </div>
+      <p class="cd-done" hidden>¡La fiesta ya ha empezado! Corre, que se acaban las patatas.</p>
+    </div>
+  </div>
+</header>
+
+<!-- Cinta con las secciones -->
+<nav class="ribbon-nav" aria-label="Secciones">
+  <ul>
+    <li><a href="#invitacion">La invitación</a></li>
+    <li><a href="#banquete">El banquete</a></li>
+    <li><a href="#como-ir">Cómo ir</a></li>
+    <li><a href="#apuntate">Apúntate</a></li>
+    <li><a href="#compania">La Compañía</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ============================ INVITACIÓN ============================ -->
+  <section class="folio reveal" id="invitacion" aria-labelledby="t-invitacion">
+    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
+    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
+    <h2 class="ribbon" id="t-invitacion"><span>La invitación</span></h2>
+
+    <div class="letter">
+      <svg class="ink marginalia m-pipa" aria-hidden="true"><use href="#i-pipa"/></svg>
+      <svg class="ink marginalia m-sombrero" aria-hidden="true"><use href="#i-sombrero"/></svg>
+      <p class="salute">Querido amigo, querida amiga de la Comarca:</p>
+      <p class="capitular">Por la presente, y con el permiso de mi despensa, te invito a un <strong data-cfg="nombre">Segundo desayuno en la Comarca</strong>. Habrá comida para un regimiento de hobbits, buena bebida, música, risas y quizá alguna aventura inesperada (de las que acaban antes de la cena, prometido).</p>
+      <p>Ven con hambre, con ganas de charla y, si te atreves, disfrazado de hobbit, elfo, enano, mago, orco o lo que te dicte tu corazón aventurero. <em>El disfraz es opcional; el apetito, obligatorio.</em></p>
+      <p>Llega puntual… o con la puntualidad de un mago, que es la que tú decidas. Eso sí: apúntate más abajo para que sepa cuántas sillas (y cuántas patatas) tengo que preparar.</p>
+      <p class="journal">«Las mejores historias empiezan con alguien llamando a una puerta redonda.»</p>
+      <div class="signature">
+        <p>Tuyo, con el estómago ya rugiendo,</p>
+        <p class="sign" data-cfg="anfitrion">Tu anfitrión</p>
+      </div>
+      <svg class="seal seal-letter" viewBox="0 0 100 100" role="img" aria-label="Sello de lacre"><use href="#seal"/></svg>
+    </div>
+  </section>
+
+  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
+
+  <!-- ============================ BANQUETE ============================ -->
+  <section class="folio has-map reveal" id="banquete" aria-labelledby="t-banquete">
+    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
+    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
+    <h2 class="ribbon" id="t-banquete"><span>El banquete</span></h2>
+    <p class="capitular intro">Esta es la carta de la taberna para ese día. Lee despacio, que abre el apetito. <em>Y recuerda: en la Comarca, repetir no es de mala educación.</em></p>
+
+    <div class="menu">
+      <div class="menu-col">
+        <h3 class="menu-head"><svg class="ink" aria-hidden="true"><use href="#i-pan"/></svg> De la cocina</h3>
+        <ul class="menu-list">
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-patata"/></svg><div><p class="dish"><span>Patatas asadas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">«¿Qué pasa con las patatas, mi amo?» Asadas, doradas y sin discusión.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-salchicha"/></svg><div><p class="dish"><span>Salchichas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Gruesas, crujientes y en ristra, como le gustan a un hobbit.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-desayuno"/></svg><div><p class="dish"><span>Beicon y tomates de la Cima de los Vientos</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Para desayunar al raso, aunque haya prisa por seguir camino.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-queso"/></svg><div><p class="dish"><span>Tabla de quesos de los enanos</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Curados en lo más hondo de la montaña. Se cortan con hacha.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-huevo"/></svg><div><p class="dish"><span>Huevos de Gollum</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Rellenos de algo que es mejor no preguntar. Están buenísimos.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-trucha"/></svg><div><p class="dish"><span>Trucha ahumada</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Ahumada, aunque alguno la prefiera cruda y recién pescada.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-seta"/></svg><div><p class="dish"><span>Setas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">De los campos del granjero vecino. Con su permiso… más o menos.</p></div></li>
+        </ul>
+      </div>
+      <div class="menu-col">
+        <h3 class="menu-head"><svg class="ink" aria-hidden="true"><use href="#i-maiz"/></svg> De la despensa y la bodega</h3>
+        <ul class="menu-list">
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-lembas"/></svg><div><p class="dish"><span>Lembas</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Pan de viaje élfico envuelto en hoja. Con uno basta… o eso dicen.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-miel"/></svg><div><p class="dish"><span>Bizcochitos de miel de Beorn</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Esponjosos y con miel de abejas del tamaño de un pulgar.</p></div></li>
+          <li class="dish-special"><svg class="dish-icon ink" aria-hidden="true"><use href="#i-anillos"/></svg><div><p class="dish"><span>El puesto del Anillo Único</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Aros de maíz, aros de cebolla, anillas de calamar y donettes. Todo redondo; nada te vuelve invisible.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-cerveza"/></svg><div><p class="dish"><span>Cerveza</span><i class="dots"></i><b>✦</b></p><p class="dish-note">En jarra grande, como en la mejor posada del camino.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-vino"/></svg><div><p class="dish"><span>Vino</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Tinto y blanco, dignos de la mesa de un rey elfo.</p></div></li>
+          <li><svg class="dish-icon ink" aria-hidden="true"><use href="#i-ent"/></svg><div><p class="dish"><span>Bebida de los ents</span><i class="dots"></i><b>✦</b></p><p class="dish-note">Dicen que hace crecer. No prometemos nada.</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="menu-foot"><em>¿Alguna alergia o intolerancia? Dímelo en el formulario y lo tendré en cuenta en la cocina.</em></p>
+  </section>
+
+  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
+
+  <!-- ============================ CÓMO IR ============================ -->
+  <section class="folio has-map reveal" id="como-ir" aria-labelledby="t-como-ir">
+    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
+    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
+    <h2 class="ribbon" id="t-como-ir"><span>Cómo ir</span></h2>
+    <p class="capitular intro">El camino sigue y sigue, pero este acaba en buena mesa. Aquí tienes cómo llegar a <strong data-cfg="lugarNombre">Bolsón Cerrado</strong> sin tener que cruzar ninguna montaña.</p>
+
+    <div class="old-map">
+      <svg class="map-art" viewBox="0 0 600 340" role="img" aria-labelledby="map-title">
+        <title id="map-title">Mapa dibujado a mano: un camino de puntos une la Comarca con el lugar de la fiesta</title>
+        <g fill="none" stroke="#6b4a2a" stroke-linecap="round" stroke-linejoin="round">
+          <!-- montañas -->
+          <g stroke-width="1.8"><path d="M380 70l18-30 16 26 14-22 20 32"/><path d="M440 76l16-26 18 28"/><path d="M500 64l14-22 16 24 12-16 18 26"/><path d="M398 40l-4 10M456 50l4 10M514 42l-3 9" opacity=".6"/></g>
+          <!-- bosque -->
+          <g stroke-width="1.4"><circle cx="250" cy="70" r="9"/><circle cx="266" cy="64" r="10"/><circle cx="282" cy="72" r="9"/><circle cx="262" cy="82" r="8"/><circle cx="298" cy="66" r="8"/><circle cx="240" cy="86" r="7"/></g>
+          <!-- río -->
+          <path d="M330 0c-10 40 20 60 0 100s-40 60-10 110 0 90-20 130" stroke="#7d8f8a" stroke-width="3" opacity=".8"/>
+          <path d="M338 0c-10 40 20 60 0 100s-40 60-10 110 0 90-20 130" stroke="#7d8f8a" stroke-width="1" opacity=".5"/>
+          <!-- colinas de la Comarca -->
+          <g stroke-width="1.6"><path d="M30 230c20-26 50-26 70 0M80 236c20-22 46-22 64 0M44 262c22-20 50-20 70 2"/><circle cx="64" cy="226" r="5" fill="#4F6B3A"/><circle cx="112" cy="232" r="4" fill="#4F6B3A"/></g>
+          <!-- arbolitos sueltos -->
+          <g stroke-width="1.2"><path d="M180 270l6-12 6 12zM196 278l5-10 5 10zM450 250l6-12 6 12zM470 260l5-10 5 10z"/></g>
+          <!-- rosa de los vientos -->
+          <g transform="translate(70 70)" stroke-width="1.4"><circle r="26"/><circle r="4"/><path d="M0-36L6-6 0 0-6-6zM0 36L6 6 0 0-6 6z" fill="#C9A227" fill-opacity=".5"/><path d="M-36 0L-6-6 0 0-6 6zM36 0L6-6 0 0 6 6z"/></g>
+          <!-- camino punteado -->
+          <path class="map-route" d="M110 232c60-10 90 20 140 10s70-60 110-50 60 50 100 40 50-40 50-40" stroke="#7A2E2A" stroke-width="3" stroke-dasharray="2 9"/>
+        </g>
+        <g font-family="Cinzel, Georgia, serif" fill="#5B3A1E" text-anchor="middle">
+          <text x="70" y="24" font-size="13" font-weight="700">N</text>
+          <text x="84" y="290" font-size="16" font-weight="700">La Comarca</text>
+          <text x="268" y="110" font-size="11" font-style="italic" font-family="'EB Garamond', Georgia, serif">El Bosque Viejo</text>
+          <text x="470" y="105" font-size="11" font-style="italic" font-family="'EB Garamond', Georgia, serif">Montañas Nubladas</text>
+        </g>
+        <g transform="translate(486 158)">
+          <circle r="16" fill="#C9A227" fill-opacity=".25"/>
+          <svg x="-14" y="-28" width="28" height="28" class="ink" style="color:#7A2E2A"><use href="#i-pin"/></svg>
+          <text y="26" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15" font-weight="700" fill="#7A2E2A" data-cfg="lugarNombre">Bolsón Cerrado</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="howto">
+      <div class="howto-item">
+        <svg class="ink howto-icon" aria-hidden="true"><use href="#i-pin"/></svg>
+        <div><h3>Dirección</h3><p><span data-cfg="direccion">Calle Ejemplo 12</span></p>
+        <a class="btn btn-wood" data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+      </div>
+      <div class="howto-item">
+        <svg class="ink howto-icon" aria-hidden="true"><use href="#i-farol"/></svg>
+        <div><h3>Aparcamiento</h3><p data-cfg="aparcamiento">Hay sitio para aparcar en la calle.</p></div>
+      </div>
+      <div class="howto-item">
+        <svg class="ink howto-icon" aria-hidden="true"><use href="#i-espada"/></svg>
+        <div><h3>Consejos de viaje</h3><ul class="tips" id="tips"></ul></div>
+      </div>
+    </div>
+    <div class="map-embed" id="map-embed" hidden></div>
+  </section>
+
+  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
+
+  <!-- ============================ FORMULARIO ============================ -->
+  <section class="folio reveal" id="apuntate" aria-labelledby="t-apuntate">
+    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
+    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
+    <h2 class="ribbon" id="t-apuntate"><span>Apúntate a la Compañía</span></h2>
+
+    <!-- Ya respondiste -->
+    <div class="mine" id="mine" hidden>
+      <p>Ya estás en el libro de la Compañía como <strong id="mine-name"></strong> <span id="mine-summary"></span>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-wood" data-action="edit">Cambiar mi respuesta</button>
+        <button type="button" class="btn btn-ghost" data-action="cancel">Cancelar mi respuesta</button>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-wrap">
+      <div class="roller" aria-hidden="true"></div>
+      <form class="sheet" id="rsvp-form" novalidate>
+        <p class="capitular intro">Escribe tu nombre en el libro y dime si vienes. <em>No hace falta crear ninguna cuenta: basta con tu nombre.</em></p>
+
+        <div class="field">
+          <label for="f-name">Tu nombre</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Como te conocen en la Comarca">
+        </div>
+
+        <fieldset class="field stamps">
+          <legend>¿Vienes?</legend>
+          <div class="stamp-row">
+            <label class="stamp stamp-si"><input type="radio" name="attending" value="si" required><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-cerveza"/></svg><span>¡Sí, allí estaré!</span></span></label>
+            <label class="stamp stamp-no"><input type="radio" name="attending" value="no"><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-hoja"/></svg><span>No podré ir</span></span></label>
+            <label class="stamp stamp-quizas"><input type="radio" name="attending" value="quizas"><span class="stamp-face"><svg class="ink" aria-hidden="true"><use href="#i-sombrero"/></svg><span>Aún no lo sé</span></span></label>
+          </div>
+        </fieldset>
+
+        <div class="only-coming">
+          <div class="field">
+            <label for="f-people">¿Cuántos seréis? <small>(contigo incluido)</small></label>
+            <div class="stepper">
+              <button type="button" class="btn-step" data-step="-1" aria-label="Uno menos">−</button>
+              <input id="f-people" name="people" type="number" inputmode="numeric" min="1" max="12" value="1">
+              <button type="button" class="btn-step" data-step="1" aria-label="Uno más">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-allergies">Alergias o intolerancias <small>(tuyas o de quien venga contigo)</small></label>
+            <input id="f-allergies" name="allergies" type="text" maxlength="300" placeholder="Ninguna, como buen hobbit">
+          </div>
+
+          <div class="field">
+            <label for="f-character">¿Qué personaje serás? <small>(opcional)</small></label>
+            <input id="f-character" name="character" type="text" maxlength="80" list="characters" placeholder="Hobbit, elfa, enano, maga…">
+            <datalist id="characters">
+              <option value="Hobbit"><option value="Elfo"><option value="Elfa"><option value="Enano"><option value="Enana">
+              <option value="Mago"><option value="Maga"><option value="Hombre de Gondor"><option value="Mujer de Rohan"><option value="Orco"><option value="Montaraz"><option value="Ent"><option value="Sorpresa">
+            </datalist>
+            <div class="chips" role="group" aria-label="Sugerencias de personaje">
+              <button type="button" class="chip">Hobbit</button><button type="button" class="chip">Elfo</button><button type="button" class="chip">Enano</button><button type="button" class="chip">Mago</button><button type="button" class="chip">Hombre de Gondor</button><button type="button" class="chip">Orco</button><button type="button" class="chip">Sorpresa</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-message">¿Algo que quieras decirle al anfitrión? <small>(opcional)</small></label>
+          <textarea id="f-message" name="message" rows="3" maxlength="1000" placeholder="Un saludo, una canción, una petición de patatas extra…"></textarea>
+        </div>
+
+        <!-- Campo trampa para robots: las personas no lo ven -->
+        <div class="hp" aria-hidden="true"><label>No rellenes esto <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-wood btn-big" id="submit-btn">Firmar en el libro</button>
+          <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Dejarlo como estaba</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirmación -->
+    <div class="welcome" id="welcome" hidden tabindex="-1" aria-live="polite">
+      <svg class="seal seal-big" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
+      <h3 id="welcome-title">¡Bienvenido a la Compañía!</h3>
+      <p id="welcome-text"></p>
+      <div class="edit-link">
+        <p><em>Guarda este enlace si quieres cambiar tu respuesta desde otro móvil u ordenador:</em></p>
+        <div class="copy-row"><input type="text" id="edit-url" readonly aria-label="Tu enlace personal para cambiar la respuesta"><button type="button" class="btn btn-ghost" id="copy-edit">Copiar</button></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-wood" data-action="edit">Cambiar mi respuesta</button>
+        <button type="button" class="btn btn-ghost" data-action="cancel">Cancelar mi respuesta</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ring-divider" aria-hidden="true"><span class="line"></span><span class="ring-wrap"><svg viewBox="0 0 120 60"><use href="#ring"/></svg><i class="sparkle"></i></span><span class="line"></span></div>
+
+  <!-- ============================ LA COMPAÑÍA ============================ -->
+  <section class="folio reveal" id="compania" aria-labelledby="t-compania">
+    <svg class="ivy ivy-tl" aria-hidden="true"><use href="#ivy"/></svg>
+    <svg class="ivy ivy-br" aria-hidden="true"><use href="#ivy"/></svg>
+    <h2 class="ribbon" id="t-compania"><span>La Compañía</span></h2>
+    <p class="counter" aria-live="polite">Ya somos <strong id="count">0</strong> en la Compañía</p>
+    <div class="ledger">
+      <svg class="ink marginalia m-farol" aria-hidden="true"><use href="#i-farol"/></svg>
+      <ol id="company-list" class="ledger-list"></ol>
+      <p class="ledger-empty" id="company-empty">Aún no ha firmado nadie. <em>¡Sé el primero en unirte a la Compañía!</em></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ PIE ============================ -->
+<footer class="footer">
+  <svg class="footer-ring" viewBox="0 0 120 60" aria-hidden="true"><use href="#ring"/></svg>
+  <p class="farewell">Que tu despensa nunca esté vacía,<br>y que todos tus caminos acaben en buena mesa.</p>
+  <p class="contact">¿Dudas? Escribe a <span data-cfg="anfitrion">tu anfitrión</span>: <span id="contact-links"></span></p>
+  <p class="footer-small"><a href="#anfitrion" id="host-link">Rincón del anfitrión</a></p>
+</footer>
+
+<!-- ============================ PANEL ANFITRIÓN ============================ -->
+<dialog class="panel" id="panel" aria-labelledby="panel-title">
+  <div class="panel-inner">
+    <button type="button" class="panel-close" id="panel-close" aria-label="Cerrar el panel">×</button>
+    <h2 id="panel-title">Rincón del anfitrión</h2>
+    <form id="login-form" class="login">
+      <p>Introduce la clave secreta del anfitrión.</p>
+      <p class="demo-note" id="demo-note" hidden><em>Modo de prueba: la clave es <strong>demo</strong>. Las respuestas solo existen en este navegador hasta que conectes Supabase.</em></p>
+      <div class="field"><label for="host-pass">Clave</label><input type="password" id="host-pass" autocomplete="current-password" required></div>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button type="submit" class="btn btn-wood">Entrar</button>
+    </form>
+    <div id="host-data" hidden>
+      <div class="stats">
+        <div class="stat stat-si"><span class="stat-num" id="st-people">0</span><span class="stat-lbl">personas confirmadas</span><span class="stat-sub" id="st-si"></span></div>
+        <div class="stat stat-quizas"><span class="stat-num" id="st-maybe">0</span><span class="stat-lbl">personas en duda</span><span class="stat-sub" id="st-q"></span></div>
+        <div class="stat stat-no"><span class="stat-num" id="st-no">0</span><span class="stat-lbl">no vienen</span></div>
+      </div>
+      <h3>Alergias e intolerancias</h3>
+      <ul id="allergy-list" class="allergy-list"></ul>
+      <div class="btn-row">
+        <button type="button" class="btn btn-wood" id="dl-csv">Descargar para Excel (CSV)</button>
+        <button type="button" class="btn btn-ghost" id="refresh-host">Actualizar</button>
+        <button type="button" class="btn btn-ghost" id="logout">Salir</button>
+      </div>
+      <h3>Todas las respuestas</h3>
+      <div class="table-wrap"><table class="host-table">
+        <thead><tr><th scope="col">Nombre</th><th scope="col">¿Viene?</th><th scope="col">Personas</th><th scope="col">Alergias</th><th scope="col">Personaje</th><th scope="col">Mensaje</th><th scope="col">Fecha</th></tr></thead>
+        <tbody id="host-rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p class="noscript">Para apuntarte necesitas tener JavaScript activado.</p></noscript>
+</body>
+</html>

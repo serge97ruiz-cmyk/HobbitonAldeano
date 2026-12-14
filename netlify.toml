@@ -1,0 +1,11 @@
+# Publicación en Netlify: se sirve la carpeta "site" y se rellena la URL
+# real en las etiquetas de vista previa (WhatsApp) al construir.
+[build]
+  publish = "site"
+  command = "sed -i \"s#__SITE_URL__#${URL}#g\" site/index.html"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
