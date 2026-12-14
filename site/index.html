@@ -156,7 +156,7 @@
     <h1 class="hero-title" tabindex="-1" data-cfg="nombre">Segundo desayuno en la Comarca</h1>
     <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
     <p class="hero-when"><span data-cfg="fechaTexto">Sábado, 8 de mayo de 2027</span> <span class="sep">·</span> <span data-cfg="horaTexto">a las 11:00</span></p>
-    <p class="hero-where"><span data-cfg="lugarNombre">Bolsón Cerrado</span> <span class="sep">·</span> <a data-cfg-href="mapa" href="#como-ir" target="_blank" rel="noopener"><span data-cfg="direccion">Calle Ejemplo 12</span></a></p>
+    <p class="hero-where"><span data-cfg="lugarNombre">Aldea de San Esteban</span> <span class="sep">·</span> <a data-cfg-href="mapa" href="#como-ir" target="_blank" rel="noopener"><span data-cfg="direccion">Calle Real</span></a></p>
 
     <div class="countdown" role="timer" aria-live="off">
       <div class="cd-units">
@@ -174,71 +174,30 @@
     </div>
   </div>
 
-  <!-- Paisaje en silueta -->
-  <svg class="landscape" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="dusk" cx=".62" cy=".55" r=".5"><stop offset="0" stop-color="#e7a24a" stop-opacity=".55"/><stop offset="1" stop-color="#e7a24a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#d98a2b"/></radialGradient>
-    </defs>
-    <rect width="1600" height="420" fill="url(#dusk)"/>
-    <path d="M0 250C150 215 300 205 460 222S760 190 920 200 1250 230 1400 214 1560 205 1600 208V420H0z" fill="#3c5233"/>
-    <g fill="#33482c"><path d="M1180 214c-6-38 8-62 26-62s32 24 26 62z"/><path d="M1240 220c-4-28 6-46 20-46s24 18 20 46z"/><path d="M180 232c-5-30 6-50 21-50s26 20 21 50z"/></g>
-    <path d="M0 330C200 300 380 270 560 262c120-6 190-46 260-46s140 36 230 52c180 30 360 40 550 70V420H0z" fill="#2a3d24"/>
-    <!-- agujero-hobbit -->
-    <circle cx="820" cy="286" r="27" fill="none" stroke="#C9A227" stroke-width="1.2" opacity=".7"/>
-    <circle cx="820" cy="286" r="21" fill="url(#warm)" opacity=".85"/>
-    <circle cx="762" cy="294" r="9" fill="url(#warm)" opacity=".7"/>
-    <circle cx="880" cy="292" r="8" fill="url(#warm)" opacity=".6"/>
-    <path d="M868 228h12v-22h-12z" fill="#2a3d24"/>
-    <g class="smoke-line" fill="none" stroke="#e9dcc0" stroke-width="1.4" stroke-linecap="round" opacity=".45"><path d="M874 204c-8-12 8-18 0-30s10-18 2-32"/></g>
-    <path d="M0 380C260 360 520 352 800 360s560 14 800-6V420H0z" fill="#1b2a18"/>
-  </svg>
+  <div class="hero-photo" aria-hidden="true"></div>
 </header>
 
-<!-- Índice de secciones -->
-<nav class="toc" aria-label="Secciones">
-  <ul>
-    <li><a href="#invitacion">La invitación <span aria-hidden="true">↓</span></a></li>
-    <li><a href="#banquete">El banquete <span aria-hidden="true">↓</span></a></li>
-    <li><a href="#como-ir">Cómo ir <span aria-hidden="true">↓</span></a></li>
-    <li><a href="#preguntas">Preguntas <span aria-hidden="true">↓</span></a></li>
-    <li><a href="#apuntate">Apúntate <span aria-hidden="true">↓</span></a></li>
-    <li><a href="#compania">La Compañía <span aria-hidden="true">↓</span></a></li>
-  </ul>
+<!-- Barra de navegación -->
+<nav class="topbar" id="topbar" aria-label="Secciones">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="#inicio"><svg aria-hidden="true"><use href="#seal"/></svg><span data-cfg="nombre">Segundo desayuno en la Comarca</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-list"><span class="menu-bars" aria-hidden="true"></span><span class="menu-txt">Menú</span></button>
+    <ul class="topbar-links" id="menu-list">
+      <li><a href="#invitacion">La invitación</a></li>
+      <li><a href="#banquete">El banquete</a></li>
+      <li><a href="#como-ir">Cómo ir</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#compania">La Compañía</a></li>
+      <li class="topbar-cta"><a href="#apuntate">Confirmar</a></li>
+    </ul>
+  </div>
 </nav>
+<a class="mobile-cta" id="mobile-cta" href="#apuntate">Confirmar asistencia</a>
 
 <main>
   <!-- ============================ INVITACIÓN ============================ -->
   <section class="split" id="invitacion" aria-labelledby="t-invitacion">
-    <div class="split-art" aria-hidden="true">
-      <svg viewBox="0 -260 600 1100" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="wall" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#e9d9b6"/><stop offset="1" stop-color="#b89f74"/></radialGradient>
-          <radialGradient id="plank" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5f9a62"/><stop offset=".6" stop-color="#3f7a4c"/><stop offset="1" stop-color="#2a5536"/></radialGradient>
-          <radialGradient id="brass" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#6e520d"/></radialGradient>
-          <clipPath id="doorclip"><circle cx="300" cy="330" r="168"/></clipPath>
-        </defs>
-        <rect y="-260" width="600" height="900" fill="url(#wall)"/><rect y="600" width="600" height="240" fill="#4a6a3c"/><path d="M0 610c100-14 200-10 300-4s200 6 300-6" stroke="#3a5530" stroke-width="3" fill="none"/>
-        <g stroke="#9c855c" stroke-width="1" opacity=".5" fill="none"><path d="M40 120c30 4 60-2 90 3M470 90c40 6 70 0 100 4M60 560c40-6 80 2 120-3M430 600c40 4 80-2 110 2"/></g>
-        <rect x="30" y="-260" width="34" height="870" fill="#6b4a2a"/><path d="M38 -260v870M54 -260v870" stroke="#4a3018" stroke-width="2"/>
-        <circle cx="300" cy="330" r="214" fill="#6b4a2a"/>
-        <circle cx="300" cy="330" r="214" fill="none" stroke="#4a3018" stroke-width="4"/>
-        <g stroke="#4a3018" stroke-width="2.5" opacity=".7"><path d="M300 116v30M451 179l-21 21M514 330h-30M451 481l-21-21M149 179l21 21M86 330h30M149 481l21-21"/></g>
-        <circle cx="300" cy="330" r="176" fill="#3a2614"/>
-        <g clip-path="url(#doorclip)">
-          <rect x="120" y="150" width="360" height="360" fill="url(#plank)"/>
-          <g stroke="#234a2e" stroke-width="3"><path d="M180 150v360M240 150v360M300 150v360M360 150v360M420 150v360"/></g>
-          <g stroke="#7fb381" stroke-width="1" opacity=".25"><path d="M196 150v360M262 150v360M318 150v360M392 150v360"/></g>
-          <circle cx="300" cy="330" r="150" fill="none" stroke="#234a2e" stroke-width="2" opacity=".6"/>
-        </g>
-        <circle cx="300" cy="330" r="17" fill="url(#brass)"/><circle cx="300" cy="330" r="17" fill="none" stroke="#5a420a" stroke-width="1.5"/>
-        <path d="M150 548h300l20 40H130z" fill="#9b8a6d"/><path d="M130 588h340" stroke="#6e604a" stroke-width="3"/>
-        <g fill="#3f6b3a"><path d="M70 640c-10-60 20-110 60-120-10 40 0 80-20 120z"/><path d="M110 640c10-70 50-100 90-96-30 30-40 60-50 96z"/><path d="M520 640c10-60-10-110-50-124 6 44-4 84 12 124z"/></g>
-        <g fill="#f2ecdc"><circle cx="128" cy="560" r="7"/><circle cx="146" cy="572" r="6"/><circle cx="116" cy="582" r="6"/><circle cx="508" cy="566" r="7"/><circle cx="492" cy="584" r="6"/></g>
-        <g fill="#c4473f"><circle cx="160" cy="588" r="6"/><circle cx="476" cy="560" r="6"/></g>
-        <g fill="#e6b93f"><circle cx="138" cy="600" r="5"/><circle cx="520" cy="590" r="5"/></g>
-      </svg>
-    </div>
+    <div class="split-art" aria-hidden="true"><img src="img/puerta.webp" alt="" loading="lazy" decoding="async" width="900" height="1600"></div>
     <div class="split-text reveal">
       <svg class="split-rule" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="tengwar" aria-hidden="true">aE7Y`V5$ 2#6`B</p>
@@ -310,7 +269,7 @@
         <p class="tengwar" aria-hidden="true">2$U7# aE7Y`V5$</p>
         <h2 id="t-como-ir">Cómo ir</h2>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <p class="sec-lead">El camino sigue y sigue, pero este acaba en buena mesa: así se llega a <strong data-cfg="lugarNombre">Bolsón Cerrado</strong> sin cruzar ninguna montaña.</p>
+        <p class="sec-lead">El camino sigue y sigue, pero este acaba en buena mesa: así se llega a <strong data-cfg="lugarNombre">Aldea de San Esteban</strong> sin cruzar ninguna montaña.</p>
       </header>
 
       <div class="route">
@@ -335,14 +294,14 @@
           <g transform="translate(486 158)">
             <circle r="16" fill="#C9A227" fill-opacity=".22"/>
             <svg x="-14" y="-28" width="28" height="28" class="ink" style="color:#7A2E2A"><use href="#i-pin"/></svg>
-            <text y="26" text-anchor="middle" font-family="Aniron, Georgia, serif" font-size="14" fill="#7A2E2A" data-cfg="lugarNombre">Bolsón Cerrado</text>
+            <text y="26" text-anchor="middle" font-family="Aniron, Georgia, serif" font-size="14" fill="#7A2E2A" data-cfg="lugarNombre">Aldea de San Esteban</text>
           </g>
         </svg>
       </div>
 
       <ol class="steps">
         <li><span class="step-icon"><svg class="ink" aria-hidden="true"><use href="#i-pin"/></svg></span>
-          <div><h3>Dirección</h3><p><span data-cfg="direccion">Calle Ejemplo 12</span></p>
+          <div><h3>Dirección</h3><p><span data-cfg="direccion">Calle Real</span></p>
           <a class="btn btn-gold btn-small" data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">→</span></a></div></li>
         <li><span class="step-icon"><svg class="ink" aria-hidden="true"><use href="#i-farol"/></svg></span>
           <div><h3>Aparcamiento</h3><p data-cfg="aparcamiento">Hay sitio para aparcar en la calle.</p></div></li>
@@ -501,7 +460,7 @@
     <div>
       <h2 class="footer-head">Contacto</h2>
       <p>Escribe a <span data-cfg="anfitrion">tu anfitrión</span>:<br><span id="contact-links"></span></p>
-      <p><em><span data-cfg="lugarNombre">Bolsón Cerrado</span></em><br><span data-cfg="direccion">Calle Ejemplo 12</span><br><a data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p><em><span data-cfg="lugarNombre">Aldea de San Esteban</span></em><br><span data-cfg="direccion">Calle Real</span><br><a data-cfg-href="mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a></p>
     </div>
     <div>
       <h2 class="footer-head">Enlaces</h2>

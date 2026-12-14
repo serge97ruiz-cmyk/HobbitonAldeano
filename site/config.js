@@ -13,18 +13,18 @@ window.FIESTA = {
   zonaHoraria: "Europe/Madrid",
   duracionHoras: 6, // para el botón "Añadir al calendario"
 
-  // Lugar. TODO: pon el sitio y la dirección reales.
-  lugarNombre: "Bolsón Cerrado",
-  direccion: "Calle Ejemplo 12, 28000 Madrid",
+  // Lugar.
+  lugarNombre: "Aldea de San Esteban",
+  direccion: "Calle Real",
   // Opcional: pega aquí un enlace de Google Maps concreto. Si lo dejas vacío,
   // se busca la dirección de arriba.
   mapaUrl: "",
   mostrarMapaIncrustado: true,
 
   comoLlegar: {
-    aparcamiento: "Hay sitio para aparcar en la calle y un aparcamiento público a cinco minutos a pie.",
+    aparcamiento: "Es un pueblo, así que no hay problema: se aparca sin dificultad en la calle.",
     consejos: [
-      "Si vienes en transporte público, la parada más cercana está a diez minutos.",
+      "Si venís varios desde la misma ciudad, compartid coche: el camino se hace más corto con compañía.",
       "Busca la puerta redonda… o, en su defecto, el timbre con globos.",
       "Si te pierdes, llama al anfitrión antes de pedir ayuda a las águilas.",
     ],

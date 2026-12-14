@@ -29,7 +29,8 @@
   /* ---------------------------------------------------------------
      Rellenar la página con la configuración
      --------------------------------------------------------------- */
-  const mapUrl = C.mapaUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.direccion || C.lugarNombre || "");
+  const lugarCompleto = [C.direccion, C.lugarNombre].filter(Boolean).join(", ");
+  const mapUrl = C.mapaUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(lugarCompleto);
   const fechaTexto = new Intl.DateTimeFormat("es-ES", { timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(partyDate);
   const horaTexto = "a las " + new Intl.DateTimeFormat("es-ES", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(partyDate);
   const values = {
@@ -66,7 +67,7 @@
       f.title = "Mapa de Google con la ubicación de la fiesta";
       f.loading = "lazy";
       f.referrerPolicy = "no-referrer-when-downgrade";
-      f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(C.direccion || C.lugarNombre) + "&z=15&output=embed";
+      f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(lugarCompleto) + "&z=15&output=embed";
       box.appendChild(f);
     };
     if ("IntersectionObserver" in window) {
@@ -173,6 +174,36 @@
     $$(".reveal").forEach((el) => io.observe(el));
   } else {
     $$(".reveal").forEach((el) => el.classList.add("visible"));
+  }
+
+  /* ---------------------------------------------------------------
+     Barra superior: menú del móvil y botón flotante "Confirmar"
+     --------------------------------------------------------------- */
+  const topbar = $("#topbar"), menuBtn = $("#menu-btn");
+  const setMenu = (open) => {
+    topbar.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.querySelector(".menu-txt").textContent = open ? "Cerrar" : "Menú";
+  };
+  const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  menuBtn.addEventListener("click", () => setMenu(!topbar.classList.contains("open")));
+  $$("#menu-list a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && topbar.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener("click", (e) => { if (topbar.classList.contains("open") && !topbar.contains(e.target)) setMenu(false); });
+
+  const cta = $("#mobile-cta");
+  if (cta && "IntersectionObserver" in window) {
+    // Se muestra cuando ya has pasado la portada y se oculta al llegar al formulario.
+    const seen = { hero: true, form: false };
+    const upd = () => cta.classList.toggle("show", !seen.hero && !seen.form);
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { seen[e.target.id === "inicio" ? "hero" : "form"] = e.isIntersecting; });
+      upd();
+    });
+    obs.observe($("#inicio"));
+    obs.observe($("#apuntate"));
   }
 
   /* ---------------------------------------------------------------
