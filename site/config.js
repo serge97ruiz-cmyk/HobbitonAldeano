@@ -9,8 +9,7 @@ window.FIESTA = {
   antetitulo: "Estás invitado a un",
 
   // Fecha y hora de inicio, en formato AAAA-MM-DDTHH:MM (hora de España).
-  // TODO: pon la fecha real.
-  fecha: "2027-02-20T11:00",
+  fecha: "2027-05-08T11:00", // provisional: 8 de mayo a las 11:00
   zonaHoraria: "Europe/Madrid",
   duracionHoras: 6, // para el botón "Añadir al calendario"
 
